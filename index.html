@@ -253,6 +253,13 @@
     return a * a * a - x * x * y * y * y;
   }
 
+  function getShade(index) {
+    var mod = index % 3;
+    if (mod === 0) return { r: 235, g: 26, b: 58 };
+    if (mod === 1) return { r: 190, g: 18, b: 46 };
+    return { r: 255, g: 62, b: 92 };
+  }
+
   function initHeartCanvas() {
     var dpr = Math.min(window.devicePixelRatio || 1, 3);
     var W = window.innerWidth;
@@ -273,14 +280,14 @@
     var rowHeight = fontSize * 1.66;
     var wordGap = fontSize * 0.72;
 
-    var cells = [];
+    var cells = new Array();
     var phraseIndex = 0;
     var minY = -1.25;
     var maxY = 1.08;
     var stepNy = rowHeight / scaleY;
 
     for (var ny = maxY; ny >= minY; ny -= stepNy) {
-      var spans = [];
+      var spans = new Array();
       var inSpan = false;
       var spanStart = -1.2;
 
@@ -291,20 +298,18 @@
           spanStart = nx;
         } else if (!inside && inSpan) {
           inSpan = false;
-          spans.push([spanStart, nx - 0.01]);
+          spans.push({ x1: spanStart, x2: nx - 0.01 });
         }
       }
-      if (inSpan) spans.push([spanStart, 1.22]);
+      if (inSpan) spans.push({ x1: spanStart, x2: 1.22 });
 
       for (var s = 0; s < spans.length; s++) {
-        var x1 = spans[s][0];
-        var x2 = spans[s][1];
-        var pxStart = cx + x1 * scaleX;
-        var pxEnd = cx + x2 * scaleX;
+        var pxStart = cx + spans[s].x1 * scaleX;
+        var pxEnd = cx + spans[s].x2 * scaleX;
         var availW = pxEnd - pxStart;
         if (availW < 24 || phraseIndex >= UNIQUE_PHRASES.length) continue;
 
-        var rowWords = [];
+        var rowWords = new Array();
         var usedW = 0;
 
         while (phraseIndex < UNIQUE_PHRASES.length) {
@@ -339,18 +344,12 @@
           var ring = edgeVal < 0.22 ? 0 : (edgeVal < 0.55 ? 1 : 2);
           var orderScore = ring * 10 + cw;
 
-          var baseColors = [,
- ,
-            [255, 56, 88]
-          ];
-          var baseRGB = baseColors[cells.length % baseColors.length];
-
           cells.push({
             text: item.text,
             x: curX,
             y: py,
             order: orderScore,
-            baseRGB: baseRGB,
+            rgb: getShade(cells.length),
             sparkleUntil: 0
           });
 
@@ -423,9 +422,9 @@
           whiteMix = Math.max(whiteMix, Math.sin(rem * Math.PI));
         }
 
-        var r = Math.round(c.baseRGB[0] + (255 - c.baseRGB[0]) * whiteMix);
-        var g = Math.round(c.baseRGB[1] + (255 - c.baseRGB[1]) * whiteMix);
-        var b = Math.round(c.baseRGB[2] + (255 - c.baseRGB[2]) * whiteMix);
+        var r = Math.round(c.rgb.r + (255 - c.rgb.r) * whiteMix);
+        var g = Math.round(c.rgb.g + (255 - c.rgb.g) * whiteMix);
+        var b = Math.round(c.rgb.b + (255 - c.rgb.b) * whiteMix);
 
         if (whiteMix > 0.35) {
           ctx.shadowColor = 'rgba(255, 255, 255, ' + (whiteMix * 0.85) + ')';
