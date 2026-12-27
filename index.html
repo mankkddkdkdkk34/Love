@@ -16,7 +16,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Экран 1: консоль с печатью текста */
+  /* Экран 1: терминал */
   #intro {
     position: fixed; inset: 0;
     display: flex; flex-direction: column;
@@ -29,12 +29,12 @@
   #intro.hide { opacity: 0; pointer-events: none; }
 
   .term-box {
-    width: 100%; max-width: 420px;
+    width: 100%; max-width: 400px;
     margin: 0 auto;
     display: flex; flex-direction: column; gap: 14px;
   }
   .line { font-size: 14px; line-height: 1.4; min-height: 20px; }
-  .sys { color: #ff3b5c; font-weight: bold; }
+  .sys { color: #ff2e4c; font-weight: bold; }
   .ok { color: #38e57c; font-weight: bold; }
   .prompt {
     color: #e5e5e5;
@@ -46,22 +46,21 @@
   .prompt.show { opacity: 1; }
 
   #openBtn {
-    margin-top: 8px;
+    margin-top: 6px;
     width: 100%;
-    padding: 16px 20px;
-    background: rgba(130, 12, 34, 0.42);
-    border: 1px solid #ff2a55;
+    padding: 15px 20px;
+    background: rgba(125, 14, 34, 0.45);
+    border: 1px solid #e62246;
     color: #fff;
     font-family: 'Courier New', Courier, monospace;
     font-size: 15px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     border-radius: 4px;
     cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 10px;
     opacity: 0; pointer-events: none;
     transition: opacity 0.4s ease, transform 0.15s ease;
-    box-shadow: 0 0 20px rgba(255, 42, 85, 0.25);
   }
   #openBtn.show { opacity: 1; pointer-events: auto; }
   #openBtn:active { transform: scale(0.97); }
@@ -76,7 +75,7 @@
   }
   .hint.show { opacity: 1; }
 
-  /* Экран 2: ровное сердце из колонок и неон */
+  /* Экран 2: плавное сердце из 8 ровных колонок */
   #heartScene {
     position: fixed; inset: 0;
     display: none;
@@ -87,9 +86,8 @@
 
   .stage {
     position: relative;
-    width: 96vw;
-    max-width: 440px;
-    aspect-ratio: 1 / 1.05;
+    width: min(94vw, 410px);
+    aspect-ratio: 1 / 1.12;
   }
 
   .w {
@@ -97,37 +95,36 @@
     transform: translate(-50%, -50%);
     white-space: nowrap;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 8.8px;
+    font-size: 8.6px;
+    font-weight: 500;
     letter-spacing: -0.2px;
+    color: #ffffff;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.35s ease, color 1.1s ease, text-shadow 1.1s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
   }
-  .w.show { opacity: 1; }
-  .w.c1 { color: #d91c38; }
-  .w.c2 { color: #ff3b5c; }
-  .w.c3 { color: #ff8599; }
-  .w.c4 { color: #ffffff; text-shadow: 0 0 6px rgba(255,255,255,0.6); }
-
-  /* Неоновое сердце внутри как на видео */
-  #neonSvg {
-    position: absolute;
-    left: 50%; top: 47%;
-    width: 34%; height: 34%;
-    transform: translate(-50%, -50%) scale(0.85);
-    opacity: 0;
-    transition: opacity 1s ease, transform 1s ease;
-    pointer-events: none;
-    filter: drop-shadow(0 0 8px #ff1e42) drop-shadow(0 0 18px #ff002b);
-  }
-  #neonSvg.show {
+  .w.lit {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    animation: neonPulse 1.6s ease-in-out infinite;
   }
-  @keyframes neonPulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 8px #ff1e42) drop-shadow(0 0 18px #ff002b); }
-    20% { transform: translate(-50%, -50%) scale(1.07); filter: drop-shadow(0 0 12px #ff3b5c) drop-shadow(0 0 26px #ff002b); }
-    40% { transform: translate(-50%, -50%) scale(1); }
+  .w.red1 {
+    color: #d91636;
+    text-shadow: 0 0 4px rgba(217, 22, 54, 0.35);
+  }
+  .w.red2 {
+    color: #b3122c;
+    text-shadow: none;
+  }
+  .w.red3 {
+    color: #ff2e4c;
+    text-shadow: 0 0 6px rgba(255, 46, 76, 0.45);
+  }
+
+  .pulse-heart {
+    animation: gentlePulse 2.4s ease-in-out infinite;
+  }
+  @keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.022); }
   }
 </style>
 </head>
@@ -144,14 +141,7 @@
 </div>
 
 <div id="heartScene">
-  <div class="stage" id="stage">
-    <svg id="neonSvg" viewBox="0 0 100 100">
-      <path d="M50 86 C50 86 10 58 10 31 C10 17 21 9 33 9 C41 9 48 15 50 21 C52 15 59 9 67 9 C79 9 90 17 90 31 C90 58 50 86 50 86 Z"
-            fill="none" stroke="#ff2a4b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M50 86 C50 86 10 58 10 31 C10 17 21 9 33 9 C41 9 48 15 50 21 C52 15 59 9 67 9 C79 9 90 17 90 31 C90 58 50 86 50 86 Z"
-            fill="none" stroke="#ffc2cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
+  <div class="stage" id="stage"></div>
 </div>
 
 <script>
@@ -163,7 +153,6 @@
   const intro = document.getElementById('intro');
   const heartScene = document.getElementById('heartScene');
   const stage = document.getElementById('stage');
-  const neonSvg = document.getElementById('neonSvg');
 
   function typeText(el, prefix, text, speed, cb) {
     el.innerHTML = `<span class="sys">${prefix}</span> <span class="txt"></span>`;
@@ -180,17 +169,18 @@
   }
 
   setTimeout(() => {
-    typeText(l1, '[system]', 'Initializing heart.PROTOCOL_v2.0...', 32, () => {
+    l2.innerHTML = '<span class="sys">[status]</span>';
+    typeText(l1, '[system]', 'Initializing heart.PROTOCOL_v2.0...', 34, () => {
       l2.innerHTML = '<span class="sys">[status]</span> <span class="ok">READY</span>';
       setTimeout(() => {
         l3.classList.add('show');
         setTimeout(() => {
           openBtn.classList.add('show');
           l4.classList.add('show');
-        }, 350);
-      }, 300);
+        }, 320);
+      }, 250);
     });
-  }, 250);
+  }, 200);
 
   let started = false;
   function startShow() {
@@ -200,8 +190,8 @@
     setTimeout(() => {
       intro.style.display = 'none';
       heartScene.classList.add('active');
-      renderGridHeart();
-    }, 550);
+      renderExactHeart();
+    }, 500);
   }
 
   openBtn.addEventListener('click', (e) => { e.stopPropagation(); startShow(); });
@@ -214,66 +204,71 @@
     'Я тебе кохаю', 'Kocham cię', 'Te iubesc', 'Volim te', 'Сені сүйемін', 'أحبك'
   ];
 
-  // Строгая ровная сетка колонок и строк, как на видео (без наложений)
-  function renderGridHeart() {
-    const cols = 7;
-    const rows = 19;
+  // 8 ровных колонок и 24 строки с плавным вырезом без квадратных углов
+  function renderExactHeart() {
+    const cols = 8;
+    const rows = 24;
     const items = [];
     let idx = 0;
 
     for (let r = 0; r < rows; r++) {
-      // Нормализованная координата Y от 1.15 (верх) до -1.25 (остриё снизу)
-      const ny = 1.12 - (r / (rows - 1)) * 2.32;
+      // От +1.18 (верх ушек) до -1.26 (нижний кончик)
+      const ny = 1.18 - (r / (rows - 1)) * 2.44;
       for (let c = 0; c < cols; c++) {
-        // Нормализованная координата X от -1.15 до +1.15
-        const nx = -1.12 + (c / (cols - 1)) * 2.24;
+        // От -1.16 до +1.16
+        const nx = -1.16 + (c / (cols - 1)) * 2.32;
 
-        // Формула сердца
-        const a = nx * nx + ny * ny - 1;
-        const inside = (a * a * a - nx * nx * ny * ny * ny) <= 0.04;
+        // Точная математическая формула гладкого сердца
+        const x2 = nx * nx;
+        const y2 = ny * ny;
+        const eq = Math.pow(x2 + y2 - 1, 3) - x2 * Math.pow(ny, 3);
 
-        // Вырезаем аккуратное окошко в центре под неоновое сердце
-        const inCenterHole = (Math.abs(nx) < 0.36 && ny > -0.22 && ny < 0.48);
+        // Внутренняя чёрная полость в центре сердца как в ролике
+        const inInnerHeart = (Math.abs(nx) < 0.34 && ny > -0.18 && ny < 0.42);
 
-        if (inside && !inCenterHole) {
-          const xPct = 8 + (c / (cols - 1)) * 84;
-          const yPct = 9 + (r / (rows - 1)) * 82;
+        if (eq <= -0.02 && !inInnerHeart) {
+          const xPct = 7.5 + (c / (cols - 1)) * 85;
+          const yPct = 6 + (r / (rows - 1)) * 88;
 
-          // Угол от центра (50, 46) для появления по кругу по часовой стрелке, начиная с правого верха
-          let angle = Math.atan2(yPct - 46, xPct - 50); // [-PI, PI]
-          // Сдвигаем старт на правый верхний угол (-PI/3)
-          let order = angle + Math.PI / 3;
-          if (order < 0) order += Math.PI * 2;
+          // Считаем угол от центра (50, 44) для плавного хода по часовой стрелке с правого верха
+          let angle = Math.atan2(yPct - 44, xPct - 50); // [-PI, PI]
+          let cw = angle + Math.PI / 2.6;
+          if (cw < 0) cw += Math.PI * 2;
 
           items.push({
             x: xPct,
             y: yPct,
-            order: order + (Math.hypot(xPct - 50, yPct - 46) * 0.004),
-            text: PHRASES[idx % PHRASES.length]
+            order: cw,
+            text: PHRASES[idx % PHRASES.length],
+            shade: ['red1', 'red2', 'red3'][idx % 3]
           });
           idx++;
         }
       }
     }
 
-    // Сортируем по часовой стрелке, чтобы сердце "рисовалось" волной как в ролике
+    // Сортируем строго по часовой стрелке
     items.sort((a, b) => a.order - b.order);
 
-    const classes = ['c1', 'c2', 'c2', 'c3', 'c4'];
     items.forEach((item, i) => {
       const el = document.createElement('div');
-      el.className = 'w ' + classes[i % classes.length];
+      el.className = 'w';
       el.textContent = item.text;
       el.style.left = item.x + '%';
       el.style.top = item.y + '%';
       stage.appendChild(el);
 
+      // Сначала вспыхивает белым (lit), затем плавно краснеет
       setTimeout(() => {
-        el.classList.add('show');
+        el.classList.add('lit');
+        setTimeout(() => {
+          el.classList.add(item.shade);
+        }, 220);
+
         if (i === items.length - 1) {
-          setTimeout(() => neonSvg.classList.add('show'), 250);
+          setTimeout(() => stage.classList.add('pulse-heart'), 600);
         }
-      }, i * 32);
+      }, i * 28);
     });
   }
 </script>
