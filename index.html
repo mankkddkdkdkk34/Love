@@ -16,6 +16,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Экран 1: консоль с печатью текста */
   #intro {
     position: fixed; inset: 0;
     display: flex; flex-direction: column;
@@ -32,26 +33,23 @@
     margin: 0 auto;
     display: flex; flex-direction: column; gap: 14px;
   }
-  .line {
-    font-size: 14px; line-height: 1.4;
-    opacity: 0; transform: translateY(4px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .line.show { opacity: 1; transform: translateY(0); }
+  .line { font-size: 14px; line-height: 1.4; min-height: 20px; }
   .sys { color: #ff3b5c; font-weight: bold; }
   .ok { color: #38e57c; font-weight: bold; }
   .prompt {
     color: #e5e5e5;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 16px;
-    margin-top: 8px;
+    margin-top: 6px;
+    opacity: 0; transition: opacity 0.4s ease;
   }
+  .prompt.show { opacity: 1; }
 
   #openBtn {
     margin-top: 8px;
     width: 100%;
     padding: 16px 20px;
-    background: rgba(140, 15, 38, 0.38);
+    background: rgba(130, 12, 34, 0.42);
     border: 1px solid #ff2a55;
     color: #fff;
     font-family: 'Courier New', Courier, monospace;
@@ -62,23 +60,23 @@
     cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 10px;
     opacity: 0; pointer-events: none;
-    transition: opacity 0.4s ease, background 0.2s ease, transform 0.15s ease;
-    box-shadow: 0 0 18px rgba(255, 42, 85, 0.25);
+    transition: opacity 0.4s ease, transform 0.15s ease;
+    box-shadow: 0 0 20px rgba(255, 42, 85, 0.25);
   }
   #openBtn.show { opacity: 1; pointer-events: auto; }
-  #openBtn:active { transform: scale(0.97); background: rgba(255, 42, 85, 0.45); }
+  #openBtn:active { transform: scale(0.97); }
 
   .hint {
     text-align: center;
     font-size: 13px;
-    color: #777;
+    color: #666;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    margin-top: 6px;
-    opacity: 0;
-    transition: opacity 0.5s ease;
+    margin-top: 4px;
+    opacity: 0; transition: opacity 0.4s ease;
   }
   .hint.show { opacity: 1; }
 
+  /* Экран 2: ровное сердце из колонок и неон */
   #heartScene {
     position: fixed; inset: 0;
     display: none;
@@ -87,35 +85,49 @@
   }
   #heartScene.active { display: flex; }
 
-  .canvas-wrap {
+  .stage {
     position: relative;
-    width: min(94vw, 82vh, 520px);
-    aspect-ratio: 1 / 1;
-  }
-  .beat {
-    animation: heartBeat 1.8s ease-in-out infinite;
-  }
-  @keyframes heartBeat {
-    0%, 100% { transform: scale(1); }
-    15% { transform: scale(1.03); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.018); }
+    width: 96vw;
+    max-width: 440px;
+    aspect-ratio: 1 / 1.05;
   }
 
-  .love-word {
+  .w {
     position: absolute;
     transform: translate(-50%, -50%);
     white-space: nowrap;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: var(--sz, 11px);
-    color: var(--clr, #ff2a4b);
-    text-shadow: 0 0 8px rgba(255, 30, 65, 0.55);
+    font-size: 8.8px;
+    letter-spacing: -0.2px;
     opacity: 0;
-    animation: wordAppear 0.5s ease forwards;
+    transition: opacity 0.35s ease;
   }
-  @keyframes wordAppear {
-    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .w.show { opacity: 1; }
+  .w.c1 { color: #d91c38; }
+  .w.c2 { color: #ff3b5c; }
+  .w.c3 { color: #ff8599; }
+  .w.c4 { color: #ffffff; text-shadow: 0 0 6px rgba(255,255,255,0.6); }
+
+  /* Неоновое сердце внутри как на видео */
+  #neonSvg {
+    position: absolute;
+    left: 50%; top: 47%;
+    width: 34%; height: 34%;
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px #ff1e42) drop-shadow(0 0 18px #ff002b);
+  }
+  #neonSvg.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    animation: neonPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes neonPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 8px #ff1e42) drop-shadow(0 0 18px #ff002b); }
+    20% { transform: translate(-50%, -50%) scale(1.07); filter: drop-shadow(0 0 12px #ff3b5c) drop-shadow(0 0 26px #ff002b); }
+    40% { transform: translate(-50%, -50%) scale(1); }
   }
 </style>
 </head>
@@ -123,103 +135,145 @@
 
 <div id="intro">
   <div class="term-box">
-    <div class="line" id="l1"><span class="sys">[system]</span> Initializing heart.PROTOCOL_v2.0...</div>
-    <div class="line" id="l2"><span class="sys">[status]</span> <span class="ok">READY</span></div>
-    <div class="line prompt" id="l3">&gt; Секретное сообщение для тебя, открой его</div>
+    <div class="line" id="l1"></div>
+    <div class="line" id="l2"></div>
+    <div class="prompt" id="l3">&gt; Секретное сообщение для тебя, открой его</div>
     <button id="openBtn">🔒 СЕКРЕТНОЕ СООБЩЕНИЕ</button>
     <div class="hint" id="l4">(или просто нажми в любом месте)</div>
   </div>
 </div>
 
 <div id="heartScene">
-  <div class="canvas-wrap" id="wrap"></div>
+  <div class="stage" id="stage">
+    <svg id="neonSvg" viewBox="0 0 100 100">
+      <path d="M50 86 C50 86 10 58 10 31 C10 17 21 9 33 9 C41 9 48 15 50 21 C52 15 59 9 67 9 C79 9 90 17 90 31 C90 58 50 86 50 86 Z"
+            fill="none" stroke="#ff2a4b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M50 86 C50 86 10 58 10 31 C10 17 21 9 33 9 C41 9 48 15 50 21 C52 15 59 9 67 9 C79 9 90 17 90 31 C90 58 50 86 50 86 Z"
+            fill="none" stroke="#ffc2cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
 </div>
 
 <script>
-  const intro = document.getElementById('intro');
+  const l1 = document.getElementById('l1');
+  const l2 = document.getElementById('l2');
+  const l3 = document.getElementById('l3');
+  const l4 = document.getElementById('l4');
   const openBtn = document.getElementById('openBtn');
+  const intro = document.getElementById('intro');
   const heartScene = document.getElementById('heartScene');
-  const wrap = document.getElementById('wrap');
+  const stage = document.getElementById('stage');
+  const neonSvg = document.getElementById('neonSvg');
 
-  const lines = ['l1', 'l2', 'l3'];
-  lines.forEach((id, idx) => {
-    setTimeout(() => document.getElementById(id).classList.add('show'), 350 + idx * 550);
-  });
+  function typeText(el, prefix, text, speed, cb) {
+    el.innerHTML = `<span class="sys">${prefix}</span> <span class="txt"></span>`;
+    const span = el.querySelector('.txt');
+    let i = 0;
+    const t = setInterval(() => {
+      span.textContent += text[i];
+      i++;
+      if (i >= text.length) {
+        clearInterval(t);
+        if (cb) cb();
+      }
+    }, speed);
+  }
+
   setTimeout(() => {
-    openBtn.classList.add('show');
-    document.getElementById('l4').classList.add('show');
-  }, 2100);
+    typeText(l1, '[system]', 'Initializing heart.PROTOCOL_v2.0...', 32, () => {
+      l2.innerHTML = '<span class="sys">[status]</span> <span class="ok">READY</span>';
+      setTimeout(() => {
+        l3.classList.add('show');
+        setTimeout(() => {
+          openBtn.classList.add('show');
+          l4.classList.add('show');
+        }, 350);
+      }, 300);
+    });
+  }, 250);
 
   let started = false;
-  function launchHeart() {
+  function startShow() {
     if (started) return;
     started = true;
     intro.classList.add('hide');
     setTimeout(() => {
       intro.style.display = 'none';
       heartScene.classList.add('active');
-      buildHeart();
+      renderGridHeart();
     }, 550);
   }
 
-  openBtn.addEventListener('click', (e) => { e.stopPropagation(); launchHeart(); });
-  intro.addEventListener('click', () => { if (openBtn.classList.contains('show')) launchHeart(); });
+  openBtn.addEventListener('click', (e) => { e.stopPropagation(); startShow(); });
+  intro.addEventListener('click', () => { if (openBtn.classList.contains('show')) startShow(); });
 
-  const WORDS = [
-    'Я тебя люблю', 'I love you', 'Te amo', 'Je t’aime', 'Ich liebe dich',
-    'Ti amo', 'Seni seviyorum', '사랑해', '我爱你', '愛してる',
-    'Σ’αγαπώ', 'Anh yêu em', 'Eu te amo', 'Kocham cię', 'Jag älskar dig',
-    'Ik hou van jou', 'Aku cinta kamu', 'Я тебе кохаю', 'Сені сүйемін',
-    'ฉันรักเธอ', 'मैं तुमसे प्यार करता हूँ', 'أحبك', 'Te iubesc', 'Volim te'
+  const PHRASES = [
+    'Ich liebe dich', 'Ti amo', 'Σ’αγαπώ', 'Te amo', '愛してる', 'Aku cinta kamu',
+    'Anh yêu em', 'Ik hou van jou', '사랑해', 'ฉันรักเธอ', 'Je t’aime', 'Seni seviyorum',
+    'Jag älskar dig', 'मैं तुमसे प्यार करता हूँ', 'Eu te amo', '我爱你', 'Я тебя люблю',
+    'Я тебе кохаю', 'Kocham cię', 'Te iubesc', 'Volim te', 'Сені сүйемін', 'أحبك'
   ];
 
-  const COLORS = ['#ff1e42', '#ff3b5c', '#e61938', '#ff5c77', '#ff8599', '#ffffff'];
+  // Строгая ровная сетка колонок и строк, как на видео (без наложений)
+  function renderGridHeart() {
+    const cols = 7;
+    const rows = 19;
+    const items = [];
+    let idx = 0;
 
-  function isInsideHeart(nx, ny) {
-    const x = nx;
-    const y = -ny;
-    const a = x * x + y * y - 1;
-    return (a * a * a - x * x * y * y * y) <= 0;
-  }
+    for (let r = 0; r < rows; r++) {
+      // Нормализованная координата Y от 1.15 (верх) до -1.25 (остриё снизу)
+      const ny = 1.12 - (r / (rows - 1)) * 2.32;
+      for (let c = 0; c < cols; c++) {
+        // Нормализованная координата X от -1.15 до +1.15
+        const nx = -1.12 + (c / (cols - 1)) * 2.24;
 
-  function buildHeart() {
-    const points = [];
-    const stepX = 0.145;
-    const stepY = 0.088;
+        // Формула сердца
+        const a = nx * nx + ny * ny - 1;
+        const inside = (a * a * a - nx * nx * ny * ny * ny) <= 0.04;
 
-    for (let y = -1.15; y <= 1.25; y += stepY) {
-      for (let x = -1.18; x <= 1.18; x += stepX) {
-        const jitterX = x + (Math.random() - 0.5) * 0.04;
-        const jitterY = y + (Math.random() - 0.5) * 0.025;
-        if (isInsideHeart(jitterX, jitterY)) {
-          const px = 50 + jitterX * 39;
-          const py = 48 + jitterY * 38;
-          points.push({ x: px, y: py });
+        // Вырезаем аккуратное окошко в центре под неоновое сердце
+        const inCenterHole = (Math.abs(nx) < 0.36 && ny > -0.22 && ny < 0.48);
+
+        if (inside && !inCenterHole) {
+          const xPct = 8 + (c / (cols - 1)) * 84;
+          const yPct = 9 + (r / (rows - 1)) * 82;
+
+          // Угол от центра (50, 46) для появления по кругу по часовой стрелке, начиная с правого верха
+          let angle = Math.atan2(yPct - 46, xPct - 50); // [-PI, PI]
+          // Сдвигаем старт на правый верхний угол (-PI/3)
+          let order = angle + Math.PI / 3;
+          if (order < 0) order += Math.PI * 2;
+
+          items.push({
+            x: xPct,
+            y: yPct,
+            order: order + (Math.hypot(xPct - 50, yPct - 46) * 0.004),
+            text: PHRASES[idx % PHRASES.length]
+          });
+          idx++;
         }
       }
     }
 
-    points.sort((a, b) => (b.y - a.y) + (Math.random() - 0.5) * 18);
+    // Сортируем по часовой стрелке, чтобы сердце "рисовалось" волной как в ролике
+    items.sort((a, b) => a.order - b.order);
 
-    points.forEach((pt, index) => {
+    const classes = ['c1', 'c2', 'c2', 'c3', 'c4'];
+    items.forEach((item, i) => {
+      const el = document.createElement('div');
+      el.className = 'w ' + classes[i % classes.length];
+      el.textContent = item.text;
+      el.style.left = item.x + '%';
+      el.style.top = item.y + '%';
+      stage.appendChild(el);
+
       setTimeout(() => {
-        const span = document.createElement('span');
-        span.className = 'love-word';
-        const word = WORDS[index % WORDS.length];
-        span.textContent = word;
-        span.style.left = pt.x + '%';
-        span.style.top = pt.y + '%';
-
-        const isHighlight = Math.random() < 0.16;
-        span.style.setProperty('--sz', (isHighlight ? 12 : 9.5 + Math.random() * 2) + 'px');
-        span.style.setProperty('--clr', isHighlight ? '#ffffff' : COLORS[Math.floor(Math.random() * (COLORS.length - 1))]);
-
-        wrap.appendChild(span);
-
-        if (index === points.length - 1) {
-          setTimeout(() => wrap.classList.add('beat'), 400);
+        el.classList.add('show');
+        if (i === items.length - 1) {
+          setTimeout(() => neonSvg.classList.add('show'), 250);
         }
-      }, index * 22);
+      }, i * 32);
     });
   }
 </script>
