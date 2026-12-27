@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Для тебя 🤍</title>
+<title>С 17-летием, милая 🤍</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -15,28 +15,21 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
-
-  /* ---------- Экран 1: Нежное поздравление вместо кодов ---------- */
   #intro {
     position: fixed; inset: 0;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     padding: 28px;
     text-align: center;
-    background: radial-gradient(circle at 50% 40%, #1c070e 0%, #050204 75%);
-    z-index: 10;
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    background: radial-gradient(circle at 50% 40%, #1d070f 0%, #050204 75%);
+    z-index: 20;
+    transition: opacity 0.65s ease, transform 0.65s ease;
   }
-  #intro.hide {
-    opacity: 0;
-    transform: scale(1.04);
-    pointer-events: none;
-  }
-
+  #intro.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
   .glow-heart {
-    font-size: 54px;
+    font-size: 56px;
     margin-bottom: 18px;
-    filter: drop-shadow(0 0 18px rgba(255, 42, 85, 0.75));
+    filter: drop-shadow(0 0 20px rgba(255, 42, 85, 0.8));
     animation: softBeat 1.7s ease-in-out infinite;
   }
   @keyframes softBeat {
@@ -45,11 +38,9 @@
     35% { transform: scale(1); }
     50% { transform: scale(1.08); }
   }
-
   .intro-title {
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
+    font-size: 25px;
+    font-weight: 700;
     color: #fff;
     margin-bottom: 10px;
     opacity: 0;
@@ -58,250 +49,400 @@
   .intro-sub {
     font-size: 15px;
     line-height: 1.5;
-    color: rgba(255, 220, 228, 0.78);
-    max-width: 290px;
+    color: rgba(255, 220, 228, 0.8);
+    max-width: 285px;
     margin-bottom: 30px;
     opacity: 0;
     animation: fadeUp 0.8s ease 0.5s forwards;
   }
-
   #openBtn {
-    padding: 15px 34px;
+    padding: 15px 36px;
     font-size: 16px;
     font-weight: 600;
     color: #fff;
     background: linear-gradient(135deg, #ff2e55 0%, #b81132 100%);
     border: none;
     border-radius: 999px;
-    box-shadow: 0 8px 26px rgba(255, 46, 85, 0.42);
+    box-shadow: 0 8px 26px rgba(255, 46, 85, 0.45);
     cursor: pointer;
     opacity: 0;
     animation: fadeUp 0.8s ease 0.8s forwards;
-    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    transition: transform 0.15s ease;
   }
-  #openBtn:active {
-    transform: scale(0.95);
-    box-shadow: 0 4px 14px rgba(255, 46, 85, 0.3);
-  }
-
+  #openBtn:active { transform: scale(0.95); }
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  /* ---------- Экран 2: Идеально ровное сердце из слов ---------- */
   #heartScene {
     position: fixed; inset: 0;
     display: none;
     align-items: center; justify-content: center;
     background: #000;
+    z-index: 10;
+    transition: opacity 0.7s ease, transform 0.7s ease;
   }
   #heartScene.active { display: flex; }
-
-  .heart-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5.5px;
-    width: 100vw;
-    max-width: 390px;
-    padding: 0 8px;
-  }
-
-  .h-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    height: 12px;
-    white-space: nowrap;
-  }
-  .h-row.split {
-    gap: 22px;
-  }
-  .h-half {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-  }
-
-  .w {
-    font-size: 7.4px;
+  #heartScene.fade-out { opacity: 0; transform: scale(0.96); pointer-events: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #nextHint {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    padding: 12px 24px;
+    background: rgba(255, 46, 85, 0.16);
+    border: 1px solid rgba(255, 77, 109, 0.5);
+    border-radius: 999px;
+    color: #ffd6e0;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: -0.15px;
-    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: 0 0 20px rgba(255, 46, 85, 0.25);
     opacity: 0;
-    transition: opacity 0.28s ease, color 0.85s ease, text-shadow 0.85s ease;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+    pointer-events: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    cursor: pointer;
   }
-  .w.show { opacity: 1; }
-  .w.r1 { color: #e01b3c; text-shadow: none; }
-  .w.r2 { color: #a6122b; text-shadow: none; }
-  .w.r3 { color: #ff3b5c; text-shadow: none; }
-
-  /* Вспышка одного слова белым светом */
-  .w.sparkle {
-    color: #ffffff !important;
-    text-shadow: 0 0 11px rgba(255, 255, 255, 1), 0 0 18px rgba(255, 180, 195, 0.8) !important;
-    transition: color 0.14s ease, text-shadow 0.14s ease;
+  #nextHint.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+    animation: pulseHint 2.2s ease-in-out infinite;
   }
-
-  .heart-pulse {
-    animation: heartBeat 2.5s ease-in-out infinite;
+  @keyframes pulseHint {
+    0%, 100% { box-shadow: 0 0 14px rgba(255, 46, 85, 0.25); }
+    50% { box-shadow: 0 0 24px rgba(255, 46, 85, 0.55); }
   }
-  @keyframes heartBeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.024); }
+  #letterScene {
+    position: fixed; inset: 0;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px 16px;
+    background: radial-gradient(circle at 50% 20%, #1c070e 0%, #050204 80%);
+    z-index: 15;
+    opacity: 0;
+    transition: opacity 0.8s ease;
   }
+  #letterScene.active { display: flex; }
+  #letterScene.visible { opacity: 1; }
+  .card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 77, 109, 0.28);
+    border-radius: 22px;
+    padding: 26px 22px;
+    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 46, 85, 0.12);
+  }
+  .card::-webkit-scrollbar { width: 0; }
+  .card-badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ff6b86;
+    background: rgba(255, 46, 85, 0.14);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.62;
+    color: #f4e6ea;
+    margin-bottom: 14px;
+    text-align: left;
+    user-select: text;
+  }
+  .card p:last-child { margin-bottom: 0; font-weight: 600; color: #fff; }
 </style>
 </head>
 <body>
 
 <div id="intro">
   <div class="glow-heart">🤍</div>
-  <div class="intro-title">С днём рождения, милая</div>
+  <div class="intro-title">С 17-летием, милая</div>
   <div class="intro-sub">Я сделал для тебя кое-что особенное… нажми, чтобы открыть</div>
   <button id="openBtn">Открыть подарок</button>
 </div>
 
 <div id="heartScene">
-  <div class="heart-wrap" id="heartWrap"></div>
+  <canvas id="c"></canvas>
+  <button id="nextHint">Нажми на сердце, чтобы прочитать письмо 🤍</button>
 </div>
 
+<div id="letterScene">
+  <div class="card">
+    <div class="card-badge">4 января • С днём рождения</div>
+    <p>С днём рождения, милая ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.</p>
+    <p>Ты даже не представляешь, насколько много значишь для меня и как сильно изменилось всё вокруг с тех пор, как ты появилась рядом. Мне безумно дорого всё, что связано с тобой: каждый наш разговор, каждое твоё сообщение и то тепло, которое я чувствую даже через экран телефона. Очень не хватает возможности просто оказаться сейчас рядом, обнять тебя и сказать всё это, глядя в глаза, но я точно знаю, что совсем скоро этих километров между нами больше не будет.</p>
+    <p>Хочу пожелать тебе, чтобы у тебя в жизни всё складывалось легко, чтобы любые твои мечты и планы сбывались и чтобы рядом всегда были только верные и добрые люди. Пусть сегодня младшая сестрёнка не делает тебе мозги и даст спокойно отдохнуть в этот твой день.</p>
+    <p>Отдельно от всего сердца прошу у Всевышнего здоровья для твоих родных. Дай Бог крепкого здоровья твоей маме — пусть она бережёт себя и своё сердце, поменьше нервничает и переживает, чтобы её здоровье всегда оставалось крепким и никогда не подводило. Пусть Аллах бережёт твоего брата, даст ему лёгкой и спокойной службы, чтобы он поскорее вернулся домой живым и невредимым.</p>
+    <p>Пусть Всевышний всегда хранит тебя от всего плохого, дарует тебе сабр, крепкое здоровье, баракат, успех во всех делах и настоящее спокойствие в душе. Знай, что я всегда рядом и всегда буду твоей опорой. С днём рождения, родная, я тебя очень сильно люблю ❤️</p>
+  </div>
+</div>
 <script>
-  const intro = document.getElementById('intro');
-  const openBtn = document.getElementById('openBtn');
-  const heartScene = document.getElementById('heartScene');
-  const heartWrap = document.getElementById('heartWrap');
+  var intro = document.getElementById('intro');
+  var openBtn = document.getElementById('openBtn');
+  var heartScene = document.getElementById('heartScene');
+  var nextHint = document.getElementById('nextHint');
+  var letterScene = document.getElementById('letterScene');
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
 
-  let started = false;
+  var started = false;
+  var heartReady = false;
+  var letterOpened = false;
+
   function openGift() {
     if (started) return;
     started = true;
     intro.classList.add('hide');
-    setTimeout(() => {
+    setTimeout(function() {
       intro.style.display = 'none';
       heartScene.classList.add('active');
-      buildHeart();
+      initHeartCanvas();
+    }, 620);
+  }
+
+  function showLetter() {
+    if (!heartReady || letterOpened) return;
+    letterOpened = true;
+    heartScene.classList.add('fade-out');
+    setTimeout(function() {
+      heartScene.style.display = 'none';
+      letterScene.classList.add('active');
+      requestAnimationFrame(function() { letterScene.classList.add('visible'); });
     }, 650);
   }
 
-  openBtn.addEventListener('click', (e) => { e.stopPropagation(); openGift(); });
+  openBtn.addEventListener('click', function(e) { e.stopPropagation(); openGift(); });
   intro.addEventListener('click', openGift);
+  nextHint.addEventListener('click', function(e) { e.stopPropagation(); showLetter(); });
+  canvas.addEventListener('click', showLetter);
 
-  // Короткие фразы подобранной длины, чтобы края сердца были идеально ровными
-  const PHRASES = [
-    'Te amo', 'Ti amo', '사랑해', '我爱你', '愛してる', 'أحبك',
-    'Je t’aime', 'Eu te amo', 'Volim te', 'Te iubesc', 'Σ’αγαπώ',
-    'Kocham cię', 'Anh yêu em', 'Я люблю тебя', 'Ich liebe dich',
-    'Seni seviyorum', 'Jag älskar dig', 'Ik hou van jou', 'Aku cinta kamu',
-    'Я тебе кохаю', 'Сені сүйемін', 'ฉันรักเธอ'
+  var UNIQUE_PHRASES = [
+    'Я тебя люблю', 'I love you', 'Te amo', 'Je t’aime', 'Ti amo',
+    '사랑해', 'Ich liebe dich', '愛してる', 'Eu te amo', '我爱你',
+    'Seni seviyorum', 'Kocham cię', 'Jag älskar dig', 'أحبك', 'Te iubesc',
+    'Volim te', 'Σ’αγαπώ', 'Anh yêu em', 'Ik hou van jou', 'Aku cinta kamu',
+    'Я тебе кохаю', 'Сені сүйемін', 'ฉันรักเธอ', 'Ман туро дӯст медорам', 'Мин сине яратам',
+    'Мен сени сүйөм', 'Mən səni sevirəm', 'მიყვარხარ', 'Ես քեզ սիրում եմ', 'אני אוהב אותך',
+    'मैं तुमसे प्यार करता हूँ', 'আমি তোমায় ভালোবাসি', 'Miluji tě', 'Ľúbim ťa', 'Szeretlek',
+    'Jeg elsker deg', 'Jeg elsker dig', 'Minä rakastan sinua', 'Ma armastan sind', 'Es tevi mīlu',
+    'Aš tave myliu', 'Я цябе кахаю', 'Обичам те', 'Те сакам', 'Te dua',
+    'Inħobbok', 'Tá grá agam duit', 'Rwy’n dy garu di', 'Ég elska þig', 'Mo ni fe re',
+    'Ngiyakuthanda', 'Nakupenda', 'Ke a go rata', 'Ndinokuda', 'Mahal kita',
+    'Saya cinta awak', 'ခင်ဗျားကိုချစ်တယ်', 'ខ្ញុំស្រលាញ់អ្នក', 'ຂ້ອຍຮັກເຈົ້າ', 'Би чамд хайртай',
+    'Эпĕ сана юрататăп', 'Со хьо дукха веза', 'Сэ уэ узылъагъу', 'Къуэш сыплъагъущ', 'Мен сени сюеме',
+    'Тэ уэ узолъагъу', 'Аз бзиа узбоит', 'Мэ сине яратам', 'Вэ сана юратап', 'ТӀо гӀаьхьа веза',
+    'Aloha wau iā ʻoe', 'Aroha ahau ki a koe', 'Ou te alofa ia te oe', 'Ofa atu', 'Tiako ianao',
+    'Ndiyakuthanda', 'Mina ngiyakuthanda', 'Kuv hlub koj', 'Ndikukunda', 'Ndakuda',
+    'Mi amas vin', 'T’estimo', 'Maite zaitut', 'Quérote', 'Aim’ te',
+    'Lubim ťa', 'Ljubim te', 'Amo te'
   ];
 
-  // Выверенная форма сердца: плавные ушки сверху -> ровная широкая середина -> острый кончик снизу
-  const ROWS = [
-    { split: true,  n: 2 },
-    { split: true,  n: 3 },
-    { split: true,  n: 4 },
-    { split: false, n: 8 },
-    { split: false, n: 9 },
-    { split: false, n: 9 },
-    { split: false, n: 9 },
-    { split: false, n: 8 },
-    { split: false, n: 8 },
-    { split: false, n: 7 },
-    { split: false, n: 7 },
-    { split: false, n: 6 },
-    { split: false, n: 6 },
-    { split: false, n: 5 },
-    { split: false, n: 4 },
-    { split: false, n: 4 },
-    { split: false, n: 3 },
-    { split: false, n: 2 },
-    { split: false, n: 2 },
-    { split: false, n: 1 },
-    { split: false, n: 1 }
-  ];
-
-  function buildHeart() {
-    const items = [];
-    let idx = 0;
-
-    function createWord(rIdx, xNorm) {
-      const span = document.createElement('span');
-      span.className = 'w';
-      span.textContent = PHRASES[idx % PHRASES.length];
-      const shade = ['r1', 'r2', 'r3'][idx % 3];
-      idx++;
-
-      // Порядок рисования по часовой стрелке начиная с правого верхнего угла
-      const cx = (xNorm - 0.5) * 2;
-      const cy = ((rIdx / (ROWS.length - 1)) - 0.42) * 2;
-      let angle = Math.atan2(cy, cx) + Math.PI / 2.5;
-      if (angle < 0) angle += Math.PI * 2;
-
-      items.push({ el: span, order: angle, shade });
-      return span;
-    }
-
-    ROWS.forEach((rowCfg, rIdx) => {
-      const row = document.createElement('div');
-      row.className = 'h-row' + (rowCfg.split ? ' split' : '');
-
-      if (rowCfg.split) {
-        const left = document.createElement('div');
-        left.className = 'h-half';
-        const right = document.createElement('div');
-        right.className = 'h-half';
-
-        for (let i = 0; i < rowCfg.n; i++) {
-          left.appendChild(createWord(rIdx, 0.1 + (i / rowCfg.n) * 0.35));
-        }
-        for (let i = 0; i < rowCfg.n; i++) {
-          right.appendChild(createWord(rIdx, 0.55 + (i / rowCfg.n) * 0.35));
-        }
-        row.appendChild(left);
-        row.appendChild(right);
-      } else {
-        for (let i = 0; i < rowCfg.n; i++) {
-          const pos = rowCfg.n === 1 ? 0.5 : 0.06 + (i / (rowCfg.n - 1)) * 0.88;
-          row.appendChild(createWord(rIdx, pos));
-        }
-      }
-      heartWrap.appendChild(row);
-    });
-
-    const sorted = [...items].sort((a, b) => a.order - b.order);
-
-    sorted.forEach((item, i) => {
-      setTimeout(() => {
-        item.el.classList.add('show');
-        setTimeout(() => {
-          item.el.classList.add(item.shade);
-        }, 200);
-
-        // Когда сердце полностью собралось — запускаем мягкое мерцание отдельных слов по одному
-        if (i === sorted.length - 1) {
-          setTimeout(() => {
-            heartWrap.classList.add('heart-pulse');
-            startRandomSparkles(items);
-          }, 600);
-        }
-      }, i * 24);
-    });
+  function heartEq(nx, ny) {
+    var x = nx;
+    var y = ny + 0.12;
+    var a = x * x + y * y - 1;
+    return a * a * a - x * x * y * y * y;
   }
 
-  function startRandomSparkles(items) {
-    setInterval(() => {
-      // Каждые 190 мс вспыхивает одно случайное слово, плавно гаснет, загорается следующее
-      const randomItem = items[Math.floor(Math.random() * items.length)];
-      randomItem.el.classList.add('sparkle');
-      setTimeout(() => {
-        randomItem.el.classList.remove('sparkle');
-      }, 380);
-    }, 190);
+  function initHeartCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+
+    var scaleX = Math.min(W * 0.41, 168);
+    var scaleY = scaleX * 1.04;
+    var cx = W / 2;
+    var cy = H / 2 - 22;
+
+    var fontSize = Math.max(7.4, Math.min(9.2, W / 43));
+    ctx.font = '500 ' + fontSize + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.textBaseline = 'middle';
+
+    var rowHeight = fontSize * 1.66;
+    var wordGap = fontSize * 0.72;
+
+    var cells = [];
+    var phraseIndex = 0;
+    var minY = -1.25;
+    var maxY = 1.08;
+    var stepNy = rowHeight / scaleY;
+
+    for (var ny = maxY; ny >= minY; ny -= stepNy) {
+      var spans = [];
+      var inSpan = false;
+      var spanStart = -1.2;
+
+      for (var nx = -1.22; nx <= 1.22; nx += 0.01) {
+        var inside = heartEq(nx, ny) <= -0.015;
+        if (inside && !inSpan) {
+          inSpan = true;
+          spanStart = nx;
+        } else if (!inside && inSpan) {
+          inSpan = false;
+          spans.push([spanStart, nx - 0.01]);
+        }
+      }
+      if (inSpan) spans.push([spanStart, 1.22]);
+
+      for (var s = 0; s < spans.length; s++) {
+        var x1 = spans[s][0];
+        var x2 = spans[s][1];
+        var pxStart = cx + x1 * scaleX;
+        var pxEnd = cx + x2 * scaleX;
+        var availW = pxEnd - pxStart;
+        if (availW < 24 || phraseIndex >= UNIQUE_PHRASES.length) continue;
+
+        var rowWords = [];
+        var usedW = 0;
+
+        while (phraseIndex < UNIQUE_PHRASES.length) {
+          var text = UNIQUE_PHRASES[phraseIndex];
+          var w = ctx.measureText(text).width;
+          var needed = rowWords.length === 0 ? w : w + wordGap;
+
+          if (usedW + needed <= availW) {
+            rowWords.push({ text: text, w: w });
+            usedW += needed;
+            phraseIndex++;
+          } else {
+            break;
+          }
+        }
+
+        var curX = pxStart + (availW - usedW) / 2;
+        var py = cy - ny * scaleY;
+
+        for (var k = 0; k < rowWords.length; k++) {
+          var item = rowWords[k];
+          var wordCenterX = curX + item.w / 2;
+          var normX = (wordCenterX - cx) / scaleX;
+          var normY = -(py - cy) / scaleY;
+
+          var edgeVal = Math.abs(heartEq(normX, normY));
+          var angle = Math.atan2(py - (cy - scaleY * 0.15), wordCenterX - cx);
+          var cw = angle + Math.PI * 0.32;
+          if (cw < 0) cw += Math.PI * 2;
+          if (cw >= Math.PI * 2) cw -= Math.PI * 2;
+
+          var ring = edgeVal < 0.22 ? 0 : (edgeVal < 0.55 ? 1 : 2);
+          var orderScore = ring * 10 + cw;
+
+          var baseColors = [,
+ ,
+            [255, 56, 88]
+          ];
+          var baseRGB = baseColors[cells.length % baseColors.length];
+
+          cells.push({
+            text: item.text,
+            x: curX,
+            y: py,
+            order: orderScore,
+            baseRGB: baseRGB,
+            sparkleUntil: 0
+          });
+
+          curX += item.w + wordGap;
+        }
+      }
+    }
+
+    cells.sort(function(a, b) { return a.order - b.order; });
+
+    var ruIdx = -1;
+    for (var m = 0; m < cells.length; m++) {
+      if (cells[m].text === 'Я тебя люблю') {
+        ruIdx = m;
+        break;
+      }
+    }
+    if (ruIdx > 0) {
+      var tmp = cells[0].text;
+      cells[0].text = 'Я тебя люблю';
+      cells[ruIdx].text = tmp;
+    }
+
+    var startTime = performance.now();
+    var stepDelay = 28;
+    var totalBuildTime = cells.length * stepDelay + 650;
+    var nextSparkleTime = totalBuildTime;
+
+    function render(now) {
+      if (letterOpened) return;
+      var elapsed = now - startTime;
+      ctx.clearRect(0, 0, W, H);
+
+      var pulseScale = 1;
+      if (elapsed > totalBuildTime) {
+        if (!heartReady) {
+          heartReady = true;
+          nextHint.classList.add('show');
+        }
+        var t = (elapsed - totalBuildTime) / 1000;
+        pulseScale = 1 + Math.sin(t * 2.5) * 0.018;
+
+        if (now >= nextSparkleTime && cells.length > 0) {
+          var rnd = cells[Math.floor(Math.random() * cells.length)];
+          rnd.sparkleUntil = now + 420;
+          nextSparkleTime = now + 170;
+        }
+      }
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(pulseScale, pulseScale);
+      ctx.translate(-cx, -cy);
+
+      for (var i = 0; i < cells.length; i++) {
+        var c = cells[i];
+        var wordStart = i * stepDelay;
+        if (elapsed < wordStart) continue;
+
+        var age = elapsed - wordStart;
+        var alpha = Math.min(1, age / 260);
+
+        var whiteMix = 0;
+        if (age < 650) {
+          whiteMix = Math.max(0, 1 - Math.max(0, age - 160) / 490);
+        }
+
+        if (c.sparkleUntil > now) {
+          var rem = (c.sparkleUntil - now) / 420;
+          whiteMix = Math.max(whiteMix, Math.sin(rem * Math.PI));
+        }
+
+        var r = Math.round(c.baseRGB[0] + (255 - c.baseRGB[0]) * whiteMix);
+        var g = Math.round(c.baseRGB[1] + (255 - c.baseRGB[1]) * whiteMix);
+        var b = Math.round(c.baseRGB[2] + (255 - c.baseRGB[2]) * whiteMix);
+
+        if (whiteMix > 0.35) {
+          ctx.shadowColor = 'rgba(255, 255, 255, ' + (whiteMix * 0.85) + ')';
+          ctx.shadowBlur = 9 * whiteMix;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillStyle = 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+        ctx.fillText(c.text, c.x, c.y);
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
   }
 </script>
 </body>
