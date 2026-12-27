@@ -75,7 +75,7 @@
   }
   .hint.show { opacity: 1; }
 
-  /* Экран 2: плавное сердце из 8 ровных колонок */
+  /* Экран 2: сердце как на видео */
   #heartScene {
     position: fixed; inset: 0;
     display: none;
@@ -84,45 +84,57 @@
   }
   #heartScene.active { display: flex; }
 
-  .stage {
-    position: relative;
-    width: min(94vw, 410px);
-    aspect-ratio: 1 / 1.12;
+  .heart-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100vw;
+    padding: 0 6px;
+  }
+
+  .h-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 13px;
+    white-space: nowrap;
+  }
+  .h-row.split {
+    gap: 28px;
+  }
+  .h-half {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
   .w {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 8.6px;
+    font-size: 8.5px;
     font-weight: 500;
-    letter-spacing: -0.2px;
     color: #ffffff;
     opacity: 0;
-    transition: opacity 0.35s ease, color 1.1s ease, text-shadow 1.1s ease;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    transition: opacity 0.3s ease, color 0.85s ease, text-shadow 0.85s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
   }
-  .w.lit {
-    opacity: 1;
-  }
-  .w.red1 {
-    color: #d91636;
-    text-shadow: 0 0 4px rgba(217, 22, 54, 0.35);
-  }
-  .w.red2 {
-    color: #b3122c;
-    text-shadow: none;
-  }
-  .w.red3 {
-    color: #ff2e4c;
-    text-shadow: 0 0 6px rgba(255, 46, 76, 0.45);
+  .w.show { opacity: 1; }
+  .w.r1 { color: #d91c3a; text-shadow: none; }
+  .w.r2 { color: #a8142b; text-shadow: none; }
+  .w.r3 { color: #ff3b5c; text-shadow: none; }
+  .w.flash {
+    color: #ffffff !important;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.95) !important;
+    transition: color 0.15s ease, text-shadow 0.15s ease;
   }
 
-  .pulse-heart {
-    animation: gentlePulse 2.4s ease-in-out infinite;
+  .pulse {
+    animation: beat 2.4s ease-in-out infinite;
   }
-  @keyframes gentlePulse {
+  @keyframes beat {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.022); }
   }
@@ -141,7 +153,7 @@
 </div>
 
 <div id="heartScene">
-  <div class="stage" id="stage"></div>
+  <div class="heart-box" id="heartBox"></div>
 </div>
 
 <script>
@@ -152,7 +164,7 @@
   const openBtn = document.getElementById('openBtn');
   const intro = document.getElementById('intro');
   const heartScene = document.getElementById('heartScene');
-  const stage = document.getElementById('stage');
+  const heartBox = document.getElementById('heartBox');
 
   function typeText(el, prefix, text, speed, cb) {
     el.innerHTML = `<span class="sys">${prefix}</span> <span class="txt"></span>`;
@@ -190,7 +202,7 @@
     setTimeout(() => {
       intro.style.display = 'none';
       heartScene.classList.add('active');
-      renderExactHeart();
+      buildCleanHeart();
     }, 500);
   }
 
@@ -204,74 +216,114 @@
     'Я тебе кохаю', 'Kocham cię', 'Te iubesc', 'Volim te', 'Сені сүйемін', 'أحبك'
   ];
 
-  // 8 ровных колонок и 24 строки с плавным вырезом без квадратных углов
-  function renderExactHeart() {
-    const cols = 8;
-    const rows = 24;
-    const items = [];
-    let idx = 0;
+  // Точная геометрия строк как на скрине: 2 верхних полукруга -> широкая середина -> плавное сужение вниз
+  const SHAPE = [
+    { split: true,  count: 2 },
+    { split: true,  count: 3 },
+    { split: true,  count: 4 },
+    { split: false, count: 8 },
+    { split: false, count: 8 },
+    { split: false, count: 9 },
+    { split: false, count: 9 },
+    { split: false, count: 8 },
+    { split: false, count: 8 },
+    { split: false, count: 7 },
+    { split: false, count: 7 },
+    { split: false, count: 6 },
+    { split: false, count: 6 },
+    { split: false, count: 5 },
+    { split: false, count: 4 },
+    { split: false, count: 4 },
+    { split: false, count: 3 },
+    { split: false, count: 2 },
+    { split: false, count: 2 },
+    { split: false, count: 1 },
+    { split: false, count: 1 }
+  ];
 
-    for (let r = 0; r < rows; r++) {
-      // От +1.18 (верх ушек) до -1.26 (нижний кончик)
-      const ny = 1.18 - (r / (rows - 1)) * 2.44;
-      for (let c = 0; c < cols; c++) {
-        // От -1.16 до +1.16
-        const nx = -1.16 + (c / (cols - 1)) * 2.32;
+  function buildCleanHeart() {
+    const allWords = [];
+    let pIdx = 0;
 
-        // Точная математическая формула гладкого сердца
-        const x2 = nx * nx;
-        const y2 = ny * ny;
-        const eq = Math.pow(x2 + y2 - 1, 3) - x2 * Math.pow(ny, 3);
+    function makeWord(rowIdx, colRatio) {
+      const span = document.createElement('span');
+      span.className = 'w';
+      span.textContent = PHRASES[pIdx % PHRASES.length];
+      const shade = ['r1', 'r2', 'r3'][pIdx % 3];
+      pIdx++;
 
-        // Внутренняя чёрная полость в центре сердца как в ролике
-        const inInnerHeart = (Math.abs(nx) < 0.34 && ny > -0.18 && ny < 0.42);
+      // Считаем угол от центра сердца для появления по часовой стрелке с правого верха
+      const nx = (colRatio - 0.5) * 2;
+      const ny = ((rowIdx / (SHAPE.length - 1)) - 0.42) * 2;
+      let angle = Math.atan2(ny, nx);
+      let cw = angle + Math.PI / 2.5;
+      if (cw < 0) cw += Math.PI * 2;
 
-        if (eq <= -0.02 && !inInnerHeart) {
-          const xPct = 7.5 + (c / (cols - 1)) * 85;
-          const yPct = 6 + (r / (rows - 1)) * 88;
-
-          // Считаем угол от центра (50, 44) для плавного хода по часовой стрелке с правого верха
-          let angle = Math.atan2(yPct - 44, xPct - 50); // [-PI, PI]
-          let cw = angle + Math.PI / 2.6;
-          if (cw < 0) cw += Math.PI * 2;
-
-          items.push({
-            x: xPct,
-            y: yPct,
-            order: cw,
-            text: PHRASES[idx % PHRASES.length],
-            shade: ['red1', 'red2', 'red3'][idx % 3]
-          });
-          idx++;
-        }
-      }
+      allWords.push({ el: span, order: cw, shade, row: rowIdx, col: colRatio });
+      return span;
     }
 
-    // Сортируем строго по часовой стрелке
-    items.sort((a, b) => a.order - b.order);
+    SHAPE.forEach((cfg, rIdx) => {
+      const row = document.createElement('div');
+      row.className = 'h-row' + (cfg.split ? ' split' : '');
 
-    items.forEach((item, i) => {
-      const el = document.createElement('div');
-      el.className = 'w';
-      el.textContent = item.text;
-      el.style.left = item.x + '%';
-      el.style.top = item.y + '%';
-      stage.appendChild(el);
+      if (cfg.split) {
+        const leftHalf = document.createElement('div');
+        leftHalf.className = 'h-half';
+        const rightHalf = document.createElement('div');
+        rightHalf.className = 'h-half';
 
-      // Сначала вспыхивает белым (lit), затем плавно краснеет
-      setTimeout(() => {
-        el.classList.add('lit');
-        setTimeout(() => {
-          el.classList.add(item.shade);
-        }, 220);
-
-        if (i === items.length - 1) {
-          setTimeout(() => stage.classList.add('pulse-heart'), 600);
+        for (let i = 0; i < cfg.count; i++) {
+          leftHalf.appendChild(makeWord(rIdx, 0.08 + (i / cfg.count) * 0.36));
         }
-      }, i * 28);
+        for (let i = 0; i < cfg.count; i++) {
+          rightHalf.appendChild(makeWord(rIdx, 0.56 + (i / cfg.count) * 0.36));
+        }
+        row.appendChild(leftHalf);
+        row.appendChild(rightHalf);
+      } else {
+        for (let i = 0; i < cfg.count; i++) {
+          const ratio = cfg.count === 1 ? 0.5 : 0.05 + (i / (cfg.count - 1)) * 0.9;
+          row.appendChild(makeWord(rIdx, ratio));
+        }
+      }
+      heartBox.appendChild(row);
     });
+
+    // Сортируем по часовой стрелке для плавной сборки
+    const sorted = [...allWords].sort((a, b) => a.order - b.order);
+
+    sorted.forEach((item, idx) => {
+      setTimeout(() => {
+        item.el.classList.add('show');
+        setTimeout(() => {
+          item.el.classList.add(item.shade);
+        }, 200);
+
+        // Когда сердце полностью собралось — запускаем мягкую белую волну перелива по всем словам
+        if (idx === sorted.length - 1) {
+          setTimeout(() => {
+            heartBox.classList.add('pulse');
+            startShimmerWave(allWords);
+          }, 600);
+        }
+      }, idx * 24);
+    });
+  }
+
+  function startShimmerWave(words) {
+    function runWave() {
+      words.forEach((item) => {
+        const delay = item.row * 75 + item.col * 180;
+        setTimeout(() => {
+          item.el.classList.add('flash');
+          setTimeout(() => item.el.classList.remove('flash'), 240);
+        }, delay);
+      });
+    }
+    runWave();
+    setInterval(runWave, 3400);
   }
 </script>
 </body>
 </html>
- 
