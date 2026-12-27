@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>С 17-летием, милая 🤍</title>
+<title>С 17-летием, Мухае 🤍</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -87,12 +87,12 @@
   canvas { display: block; width: 100vw; height: 100vh; }
   #nextHint {
     position: fixed;
-    bottom: 36px;
+    bottom: 34px;
     left: 50%;
     transform: translateX(-50%) translateY(10px);
     padding: 12px 24px;
-    background: rgba(255, 46, 85, 0.16);
-    border: 1px solid rgba(255, 77, 109, 0.5);
+    background: rgba(255, 46, 85, 0.18);
+    border: 1px solid rgba(255, 77, 109, 0.55);
     border-radius: 999px;
     color: #ffd6e0;
     font-size: 14px;
@@ -118,8 +118,8 @@
     position: fixed; inset: 0;
     display: none;
     align-items: center; justify-content: center;
-    padding: 20px 16px;
-    background: radial-gradient(circle at 50% 20%, #1c070e 0%, #050204 80%);
+    padding: 16px;
+    background: radial-gradient(circle at 50% 18%, #220912 0%, #050204 82%);
     z-index: 15;
     opacity: 0;
     transition: opacity 0.8s ease;
@@ -129,32 +129,44 @@
   .card {
     width: 100%;
     max-width: 440px;
-    max-height: 88vh;
+    max-height: 90vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 77, 109, 0.28);
-    border-radius: 22px;
-    padding: 26px 22px;
-    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 46, 85, 0.12);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 117, 143, 0.3);
+    border-radius: 24px;
+    padding: 20px 20px 26px;
+    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 46, 85, 0.14);
+    text-align: center;
   }
   .card::-webkit-scrollbar { width: 0; }
+  .peonies-wrap {
+    width: 190px;
+    height: 155px;
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 8px 18px rgba(255, 105, 145, 0.35));
+    animation: floatBouquet 3.6s ease-in-out infinite;
+  }
+  @keyframes floatBouquet {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
   .card-badge {
     display: inline-block;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #ff6b86;
-    background: rgba(255, 46, 85, 0.14);
-    padding: 5px 12px;
+    color: #ff8fa3;
+    background: rgba(255, 46, 85, 0.15);
+    padding: 5px 13px;
     border-radius: 999px;
     margin-bottom: 14px;
   }
   .card p {
-    font-size: 15px;
+    font-size: 14.8px;
     line-height: 1.62;
     color: #f4e6ea;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
     text-align: left;
     user-select: text;
   }
@@ -165,26 +177,85 @@
 
 <div id="intro">
   <div class="glow-heart">🤍</div>
-  <div class="intro-title">С 17-летием, милая</div>
+  <div class="intro-title">С 17-летием, Мухае</div>
   <div class="intro-sub">Я сделал для тебя кое-что особенное… нажми, чтобы открыть</div>
   <button id="openBtn">Открыть подарок</button>
 </div>
 
 <div id="heartScene">
   <canvas id="c"></canvas>
-  <button id="nextHint">Нажми на сердце, чтобы прочитать письмо 🤍</button>
+  <button id="nextHint">Нажми на сердце, чтобы открыть письмо и цветы 🤍</button>
 </div>
 
 <div id="letterScene">
   <div class="card">
-    <div class="card-badge">4 января • С днём рождения</div>
-    <p>С днём рождения, милая ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.</p>
-    <p>Ты даже не представляешь, насколько много значишь для меня и как сильно изменилось всё вокруг с тех пор, как ты появилась рядом. Мне безумно дорого всё, что связано с тобой: каждый наш разговор, каждое твоё сообщение и то тепло, которое я чувствую даже через экран телефона. Очень не хватает возможности просто оказаться сейчас рядом, обнять тебя и сказать всё это, глядя в глаза, но я точно знаю, что совсем скоро этих километров между нами больше не будет.</p>
-    <p>Хочу пожелать тебе, чтобы у тебя в жизни всё складывалось легко, чтобы любые твои мечты и планы сбывались и чтобы рядом всегда были только верные и добрые люди. Пусть сегодня младшая сестрёнка не делает тебе мозги и даст спокойно отдохнуть в этот твой день.</p>
-    <p>Отдельно от всего сердца прошу у Всевышнего здоровья для твоих родных. Дай Бог крепкого здоровья твоей маме — пусть она бережёт себя и своё сердце, поменьше нервничает и переживает, чтобы её здоровье всегда оставалось крепким и никогда не подводило. Пусть Аллах бережёт твоего брата, даст ему лёгкой и спокойной службы, чтобы он поскорее вернулся домой живым и невредимым.</p>
-    <p>Пусть Всевышний всегда хранит тебя от всего плохого, дарует тебе сабр, крепкое здоровье, баракат, успех во всех делах и настоящее спокойствие в душе. Знай, что я всегда рядом и всегда буду твоей опорой. С днём рождения, родная, я тебя очень сильно люблю ❤️</p>
-  </div>
-</div>
+    <div class="peonies-wrap">
+      <svg viewBox="0 0 220 185" width="100%" height="100%">
+        <defs>
+          <radialGradient id="p1" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="45%" stop-color="#ff8fab"/>
+            <stop offset="100%" stop-color="#c9184a"/>
+          </radialGradient>
+          <radialGradient id="p2" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffe5ec"/>
+            <stop offset="50%" stop-color="#ff758f"/>
+            <stop offset="100%" stop-color="#a4133c"/>
+          </radialGradient>
+          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#52b788"/>
+            <stop offset="100%" stop-color="#1b4332"/>
+          </linearGradient>
+        </defs>
+        <path d="M110 175 Q105 130 82 92 M110 175 Q110 125 110 76 M110 175 Q116 130 142 95 M110 175 Q95 140 66 118 M110 175 Q125 140 156 116" stroke="#2d6a4f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M84 128 C60 118 48 132 62 142 C72 148 84 138 84 128 Z" fill="url(#leaf)"/>
+        <path d="M136 126 C160 116 172 130 158 140 C148 146 136 136 136 126 Z" fill="url(#leaf)"/>
+        <path d="M72 98 C50 86 42 100 56 110 C64 115 72 106 72 98 Z" fill="url(#leaf)"/>
+        <path d="M148 98 C170 86 178 100 164 110 C156 115 148 106 148 98 Z" fill="url(#leaf)"/>
+        <g transform="translate(110,72)">
+          <circle r="32" fill="url(#p2)"/>
+          <circle cx="-12" cy="-8" r="18" fill="url(#p1)" opacity="0.9"/>
+          <circle cx="13" cy="-7" r="18" fill="url(#p1)" opacity="0.9"/>
+          <circle cx="-10" cy="11" r="17" fill="url(#p1)" opacity="0.88"/>
+          <circle cx="11" cy="10" r="17" fill="url(#p1)" opacity="0.88"/>
+          <circle cx="0" cy="0" r="15" fill="#ffb3c6"/>
+          <circle cx="0" cy="0" r="8" fill="#ffe5ec"/>
+          <circle cx="0" cy="0" r="3.5" fill="#ffd166"/>
+        </g>
+        <g transform="translate(76,94) scale(0.84)">
+          <circle r="30" fill="url(#p2)"/>
+          <circle cx="-11" cy="-7" r="17" fill="url(#p1)" opacity="0.92"/>
+          <circle cx="12" cy="-6" r="17" fill="url(#p1)" opacity="0.92"/>
+          <circle cx="0" cy="10" r="17" fill="url(#p1)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="12" fill="#ffc2d1"/>
+          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
+        </g>
+        <g transform="translate(144,94) scale(0.84)">
+          <circle r="30" fill="url(#p2)"/>
+          <circle cx="-11" cy="-7" r="17" fill="url(#p1)" opacity="0.92"/>
+          <circle cx="12" cy="-6" r="17" fill="url(#p1)" opacity="0.92"/>
+          <circle cx="0" cy="10" r="17" fill="url(#p1)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="12" fill="#ffc2d1"/>
+          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
+        </g>
+        <g transform="translate(62,120) scale(0.62)">
+          <circle r="24" fill="url(#p1)"/>
+          <circle cx="-6" cy="-4" r="13" fill="#ffc2d1"/>
+          <circle cx="6" cy="4" r="12" fill="#ffe5ec"/>
+        </g>
+        <g transform="translate(158,120) scale(0.62)">
+          <circle r="24" fill="url(#p1)"/>
+          <circle cx="-6" cy="-4" r="13" fill="#ffc2d1"/>
+          <circle cx="6" cy="4" r="12" fill="#ffe5ec"/>
+        </g>
+        <path d="M96 154 Q110 162 124 154" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M110 158 L98 176 M110 158 L122 176" stroke="#ff8fab" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card-badge">4 января • С 17-летием, Мухае</div>
+    <p>С днём рождения, милая Мухае ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.</p>
+    <p>Ты даже не представляешь, насколько много значишь для меня и как сильно изменилось всё вокруг с тех пор, как ты появилась рядом. Мне безумно дорого всё, что связано с тобой: каждый наш разговор, каждое твоё сообщение и то тепло, которое я чувствую даже через экран телефона. Очень не хватает возможности просто оказаться сейчас рядом, подарить тебе твои любимые кустовые пионы вживую, обнять тебя и сказать всё это, глядя в глаза, но я точно знаю, что совсем скоро этих километров между нами больше не будет.</p>
+```html
 <script>
   var intro = document.getElementById('intro');
   var openBtn = document.getElementById('openBtn');
@@ -225,25 +296,16 @@
   nextHint.addEventListener('click', function(e) { e.stopPropagation(); showLetter(); });
   canvas.addEventListener('click', showLetter);
 
-  var UNIQUE_PHRASES = [
-    'Я тебя люблю', 'I love you', 'Te amo', 'Je t’aime', 'Ti amo',
-    '사랑해', 'Ich liebe dich', '愛してる', 'Eu te amo', '我爱你',
+  var PHRASES = [
+    'Я тебя люблю', 'Ман туро дӯст медорам', 'I love you', 'Te amo', 'Je t’aime',
+    'Ti amo', '사랑해', 'Ich liebe dich', '愛してる', 'Eu te amo', '我爱你',
     'Seni seviyorum', 'Kocham cię', 'Jag älskar dig', 'أحبك', 'Te iubesc',
     'Volim te', 'Σ’αγαπώ', 'Anh yêu em', 'Ik hou van jou', 'Aku cinta kamu',
-    'Я тебе кохаю', 'Сені сүйемін', 'ฉันรักเธอ', 'Ман туро дӯст медорам', 'Мин сине яратам',
-    'Мен сени сүйөм', 'Mən səni sevirəm', 'მიყვარხარ', 'Ես քեզ սիրում եմ', 'אני אוהב אותך',
-    'मैं तुमसे प्यार करता हूँ', 'আমি তোমায় ভালোবাসি', 'Miluji tě', 'Ľúbim ťa', 'Szeretlek',
-    'Jeg elsker deg', 'Jeg elsker dig', 'Minä rakastan sinua', 'Ma armastan sind', 'Es tevi mīlu',
-    'Aš tave myliu', 'Я цябе кахаю', 'Обичам те', 'Те сакам', 'Te dua',
-    'Inħobbok', 'Tá grá agam duit', 'Rwy’n dy garu di', 'Ég elska þig', 'Mo ni fe re',
-    'Ngiyakuthanda', 'Nakupenda', 'Ke a go rata', 'Ndinokuda', 'Mahal kita',
-    'Saya cinta awak', 'ခင်ဗျားကိုချစ်တယ်', 'ខ្ញុំស្រលាញ់អ្នក', 'ຂ້ອຍຮັກເຈົ້າ', 'Би чамд хайртай',
-    'Эпĕ сана юрататăп', 'Со хьо дукха веза', 'Сэ уэ узылъагъу', 'Къуэш сыплъагъущ', 'Мен сени сюеме',
-    'Тэ уэ узолъагъу', 'Аз бзиа узбоит', 'Мэ сине яратам', 'Вэ сана юратап', 'ТӀо гӀаьхьа веза',
-    'Aloha wau iā ʻoe', 'Aroha ahau ki a koe', 'Ou te alofa ia te oe', 'Ofa atu', 'Tiako ianao',
-    'Ndiyakuthanda', 'Mina ngiyakuthanda', 'Kuv hlub koj', 'Ndikukunda', 'Ndakuda',
-    'Mi amas vin', 'T’estimo', 'Maite zaitut', 'Quérote', 'Aim’ te',
-    'Lubim ťa', 'Ljubim te', 'Amo te'
+    'Я тебе кохаю', 'Сені сүйемін', 'ฉันรักเธอ', 'Мин сине яратам', 'Мен сени сүйөм',
+    'Mən səni sevirəm', 'მიყვარხარ', 'Ես քեզ սիրում եմ', 'אני אוהב אותך', 'Miluji tě',
+    'Szeretlek', 'Ma armastan sind', 'Es tevi mīlu', 'Aš tave myliu', 'Обичам те',
+    'Те сакам', 'Te dua', 'Nakupenda', 'Mahal kita', 'Aloha wau iā ʻoe',
+    'T’estimo', 'Maite zaitut', 'Mi amas vin', 'Ljubim te', 'Amo te'
   ];
 
   function heartEq(nx, ny) {
@@ -255,9 +317,9 @@
 
   function getShade(index) {
     var mod = index % 3;
-    if (mod === 0) return { r: 235, g: 26, b: 58 };
-    if (mod === 1) return { r: 190, g: 18, b: 46 };
-    return { r: 255, g: 62, b: 92 };
+    if (mod === 0) return { r: 238, g: 28, b: 60 };
+    if (mod === 1) return { r: 192, g: 18, b: 46 };
+    return { r: 255, g: 64, b: 94 };
   }
 
   function initHeartCanvas() {
@@ -268,17 +330,17 @@
     canvas.height = H * dpr;
     ctx.scale(dpr, dpr);
 
-    var scaleX = Math.min(W * 0.41, 168);
+    var scaleX = Math.min(W * 0.42, 172);
     var scaleY = scaleX * 1.04;
     var cx = W / 2;
     var cy = H / 2 - 22;
 
-    var fontSize = Math.max(7.4, Math.min(9.2, W / 43));
+    var fontSize = Math.max(7.2, Math.min(9.0, W / 44));
     ctx.font = '500 ' + fontSize + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textBaseline = 'middle';
 
-    var rowHeight = fontSize * 1.66;
-    var wordGap = fontSize * 0.72;
+    var rowHeight = fontSize * 1.62;
+    var wordGap = fontSize * 0.65;
 
     var cells = new Array();
     var phraseIndex = 0;
@@ -292,7 +354,7 @@
       var spanStart = -1.2;
 
       for (var nx = -1.22; nx <= 1.22; nx += 0.01) {
-        var inside = heartEq(nx, ny) <= -0.015;
+        var inside = heartEq(nx, ny) <= -0.012;
         if (inside && !inSpan) {
           inSpan = true;
           spanStart = nx;
@@ -304,16 +366,17 @@
       if (inSpan) spans.push({ x1: spanStart, x2: 1.22 });
 
       for (var s = 0; s < spans.length; s++) {
-        var pxStart = cx + spans[s].x1 * scaleX;
-        var pxEnd = cx + spans[s].x2 * scaleX;
+        var pxStart = cx + spans.item(s).x1 * scaleX;
+        var pxEnd = cx + spans.item(s).x2 * scaleX;
         var availW = pxEnd - pxStart;
-        if (availW < 24 || phraseIndex >= UNIQUE_PHRASES.length) continue;
+        if (availW < 20) continue;
 
         var rowWords = new Array();
         var usedW = 0;
+        var tries = 0;
 
-        while (phraseIndex < UNIQUE_PHRASES.length) {
-          var text = UNIQUE_PHRASES[phraseIndex];
+        while (tries < PHRASES.length) {
+          var text = PHRASES[phraseIndex % PHRASES.length];
           var w = ctx.measureText(text).width;
           var needed = rowWords.length === 0 ? w : w + wordGap;
 
@@ -321,8 +384,10 @@
             rowWords.push({ text: text, w: w });
             usedW += needed;
             phraseIndex++;
+            tries = 0;
           } else {
-            break;
+            phraseIndex++;
+            tries++;
           }
         }
 
@@ -360,22 +425,16 @@
 
     cells.sort(function(a, b) { return a.order - b.order; });
 
-    var ruIdx = -1;
-    for (var m = 0; m < cells.length; m++) {
-      if (cells[m].text === 'Я тебя люблю') {
-        ruIdx = m;
-        break;
-      }
+    if (cells.length > 0) {
+      cells.at(0).text = 'Я тебя люблю';
     }
-    if (ruIdx > 0) {
-      var tmp = cells[0].text;
-      cells[0].text = 'Я тебя люблю';
-      cells[ruIdx].text = tmp;
+    if (cells.length > 1) {
+      cells.at(1).text = 'Ман туро дӯст медорам';
     }
 
     var startTime = performance.now();
-    var stepDelay = 28;
-    var totalBuildTime = cells.length * stepDelay + 650;
+    var stepDelay = 22;
+    var totalBuildTime = cells.length * stepDelay + 600;
     var nextSparkleTime = totalBuildTime;
 
     function render(now) {
@@ -395,7 +454,7 @@
         if (now >= nextSparkleTime && cells.length > 0) {
           var rnd = cells[Math.floor(Math.random() * cells.length)];
           rnd.sparkleUntil = now + 420;
-          nextSparkleTime = now + 170;
+          nextSparkleTime = now + 150;
         }
       }
 
@@ -410,11 +469,11 @@
         if (elapsed < wordStart) continue;
 
         var age = elapsed - wordStart;
-        var alpha = Math.min(1, age / 260);
+        var alpha = Math.min(1, age / 250);
 
         var whiteMix = 0;
-        if (age < 650) {
-          whiteMix = Math.max(0, 1 - Math.max(0, age - 160) / 490);
+        if (age < 620) {
+          whiteMix = Math.max(0, 1 - Math.max(0, age - 150) / 470);
         }
 
         if (c.sparkleUntil > now) {
