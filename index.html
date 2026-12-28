@@ -21,15 +21,15 @@
     align-items: center; justify-content: center;
     padding: 28px;
     text-align: center;
-    background: radial-gradient(circle at 50% 40%, #1d070f 0%, #050204 75%);
+    background: radial-gradient(circle at 50% 40%, #240814 0%, #050204 75%);
     z-index: 20;
     transition: opacity 0.65s ease, transform 0.65s ease;
   }
   #intro.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
   .glow-heart {
-    font-size: 56px;
+    font-size: 58px;
     margin-bottom: 18px;
-    filter: drop-shadow(0 0 20px rgba(255, 42, 85, 0.8));
+    filter: drop-shadow(0 0 24px rgba(255, 60, 100, 0.85));
     animation: softBeat 1.7s ease-in-out infinite;
   }
   @keyframes softBeat {
@@ -39,7 +39,7 @@
     50% { transform: scale(1.08); }
   }
   .intro-title {
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
     color: #fff;
     margin-bottom: 10px;
@@ -49,21 +49,21 @@
   .intro-sub {
     font-size: 15px;
     line-height: 1.5;
-    color: rgba(255, 220, 228, 0.8);
-    max-width: 285px;
-    margin-bottom: 30px;
+    color: rgba(255, 224, 232, 0.85);
+    max-width: 290px;
+    margin-bottom: 32px;
     opacity: 0;
     animation: fadeUp 0.8s ease 0.5s forwards;
   }
   #openBtn {
-    padding: 15px 36px;
+    padding: 16px 38px;
     font-size: 16px;
     font-weight: 600;
     color: #fff;
     background: linear-gradient(135deg, #ff2e55 0%, #b81132 100%);
-    border: none;
+    border: 1px solid rgba(255, 150, 175, 0.35);
     border-radius: 999px;
-    box-shadow: 0 8px 26px rgba(255, 46, 85, 0.45);
+    box-shadow: 0 10px 30px rgba(255, 46, 85, 0.5);
     cursor: pointer;
     opacity: 0;
     animation: fadeUp 0.8s ease 0.8s forwards;
@@ -78,7 +78,7 @@
     position: fixed; inset: 0;
     display: none;
     align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 48%, #18040b 0%, #000000 72%);
+    background: radial-gradient(circle at 50% 48%, #1d050e 0%, #030102 76%);
     z-index: 10;
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
@@ -87,18 +87,20 @@
   canvas { display: block; width: 100vw; height: 100vh; }
   #nextHint {
     position: fixed;
-    bottom: 34px;
+    bottom: 36px;
     left: 50%;
     transform: translateX(-50%) translateY(10px);
     padding: 12px 24px;
-    background: rgba(255, 46, 85, 0.18);
-    border: 1px solid rgba(255, 77, 109, 0.55);
+    background: rgba(255, 46, 85, 0.22);
+    border: 1px solid rgba(255, 110, 140, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 999px;
-    color: #ffd6e0;
+    color: #ffe0e8;
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
-    box-shadow: 0 0 20px rgba(255, 46, 85, 0.25);
+    box-shadow: 0 4px 24px rgba(255, 46, 85, 0.3);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.7s ease, transform 0.7s ease;
@@ -111,15 +113,15 @@
     animation: pulseHint 2.2s ease-in-out infinite;
   }
   @keyframes pulseHint {
-    0%, 100% { box-shadow: 0 0 14px rgba(255, 46, 85, 0.25); }
-    50% { box-shadow: 0 0 24px rgba(255, 46, 85, 0.55); }
+    0%, 100% { box-shadow: 0 0 16px rgba(255, 46, 85, 0.3); }
+    50% { box-shadow: 0 0 28px rgba(255, 46, 85, 0.65); }
   }
   #letterScene {
     position: fixed; inset: 0;
     display: none;
     align-items: center; justify-content: center;
     padding: 16px;
-    background: radial-gradient(circle at 50% 18%, #220912 0%, #050204 82%);
+    background: radial-gradient(circle at 50% 18%, #280a16 0%, #050204 82%);
     z-index: 15;
     opacity: 0;
     transition: opacity 0.8s ease;
@@ -132,20 +134,22 @@
     max-height: 90vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 117, 143, 0.3);
-    border-radius: 24px;
-    padding: 20px 20px 26px;
-    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 46, 85, 0.14);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 140, 165, 0.32);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 26px;
+    padding: 20px 22px 28px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 46, 85, 0.16);
     text-align: center;
   }
   .card::-webkit-scrollbar { width: 0; }
   .peonies-wrap {
-    width: 190px;
-    height: 155px;
-    margin: 0 auto 10px;
-    filter: drop-shadow(0 8px 18px rgba(255, 105, 145, 0.35));
-    animation: floatBouquet 3.6s ease-in-out infinite;
+    width: 225px;
+    height: 185px;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 12px 22px rgba(255, 95, 138, 0.38));
+    animation: floatBouquet 3.8s ease-in-out infinite;
   }
   @keyframes floatBouquet {
     0%, 100% { transform: translateY(0px); }
@@ -154,18 +158,19 @@
   .card-badge {
     display: inline-block;
     font-size: 11px;
-    letter-spacing: 1px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
-    color: #ff8fa3;
-    background: rgba(255, 46, 85, 0.15);
-    padding: 5px 13px;
+    color: #ff9eb3;
+    background: rgba(255, 46, 85, 0.16);
+    border: 1px solid rgba(255, 117, 143, 0.25);
+    padding: 5px 14px;
     border-radius: 999px;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
   }
   .card p {
     font-size: 14.8px;
-    line-height: 1.62;
-    color: #f4e6ea;
+    line-height: 1.64;
+    color: #f6eaee;
     margin-bottom: 13px;
     text-align: left;
     user-select: text;
@@ -190,66 +195,114 @@
 <div id="letterScene">
   <div class="card">
     <div class="peonies-wrap">
-      <svg viewBox="0 0 220 185" width="100%" height="100%">
+      <svg viewBox="0 0 260 215" width="100%" height="100%">
         <defs>
-          <radialGradient id="p1" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#fff0f5"/>
-            <stop offset="45%" stop-color="#ff8fab"/>
-            <stop offset="100%" stop-color="#c9184a"/>
-          </radialGradient>
-          <radialGradient id="p2" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#ffe5ec"/>
-            <stop offset="50%" stop-color="#ff758f"/>
+          <radialGradient id="petalOuter" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffd6e0"/>
+            <stop offset="55%" stop-color="#ff758f"/>
             <stop offset="100%" stop-color="#a4133c"/>
           </radialGradient>
-          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+          <radialGradient id="petalMid" cx="40%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="50%" stop-color="#ff8fab"/>
+            <stop offset="100%" stop-color="#c9184a"/>
+          </radialGradient>
+          <radialGradient id="petalInner" cx="45%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="60%" stop-color="#ffc2d1"/>
+            <stop offset="100%" stop-color="#ff758f"/>
+          </radialGradient>
+          <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#52b788"/>
+            <stop offset="50%" stop-color="#2d6a4f"/>
             <stop offset="100%" stop-color="#1b4332"/>
           </linearGradient>
+          <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ff758f"/>
+            <stop offset="50%" stop-color="#ffb3c6"/>
+            <stop offset="100%" stop-color="#ff4d6d"/>
+          </linearGradient>
         </defs>
-        <path d="M110 175 Q105 130 82 92 M110 175 Q110 125 110 76 M110 175 Q116 130 142 95 M110 175 Q95 140 66 118 M110 175 Q125 140 156 116" stroke="#2d6a4f" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M84 128 C60 118 48 132 62 142 C72 148 84 138 84 128 Z" fill="url(#leaf)"/>
-        <path d="M136 126 C160 116 172 130 158 140 C148 146 136 136 136 126 Z" fill="url(#leaf)"/>
-        <path d="M72 98 C50 86 42 100 56 110 C64 115 72 106 72 98 Z" fill="url(#leaf)"/>
-        <path d="M148 98 C170 86 178 100 164 110 C156 115 148 106 148 98 Z" fill="url(#leaf)"/>
-        <g transform="translate(110,72)">
-          <circle r="32" fill="url(#p2)"/>
-          <circle cx="-12" cy="-8" r="18" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="13" cy="-7" r="18" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="-10" cy="11" r="17" fill="url(#p1)" opacity="0.88"/>
-          <circle cx="11" cy="10" r="17" fill="url(#p1)" opacity="0.88"/>
-          <circle cx="0" cy="0" r="15" fill="#ffb3c6"/>
-          <circle cx="0" cy="0" r="8" fill="#ffe5ec"/>
-          <circle cx="0" cy="0" r="3.5" fill="#ffd166"/>
+
+        <g stroke="#24553e" stroke-width="3.2" fill="none" stroke-linecap="round">
+          <path d="M130 202 Q122 150 92 105"/>
+          <path d="M130 202 Q130 142 130 82"/>
+          <path d="M130 202 Q138 150 168 105"/>
+          <path d="M130 202 Q112 162 74 138"/>
+          <path d="M130 202 Q148 162 186 138"/>
         </g>
-        <g transform="translate(76,94) scale(0.84)">
-          <circle r="30" fill="url(#p2)"/>
-          <circle cx="-11" cy="-7" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="12" cy="-6" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="0" cy="10" r="17" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="0" cy="0" r="12" fill="#ffc2d1"/>
-          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
+
+        <path d="M98 148 C68 134 52 150 70 162 C84 170 98 158 98 148 Z" fill="url(#leafGrad)"/>
+        <path d="M162 148 C192 134 208 150 190 162 C176 170 162 158 162 148 Z" fill="url(#leafGrad)"/>
+        <path d="M84 114 C56 98 44 114 62 126 C74 134 84 122 84 114 Z" fill="url(#leafGrad)"/>
+        <path d="M176 114 C204 98 216 114 198 126 C186 134 176 122 176 114 Z" fill="url(#leafGrad)"/>
+        <path d="M108 92 C86 72 74 84 88 98 C96 106 108 98 108 92 Z" fill="url(#leafGrad)"/>
+        <path d="M152 92 C174 72 186 84 172 98 C164 106 152 98 152 92 Z" fill="url(#leafGrad)"/>
+
+        <g transform="translate(88,108) scale(0.86)">
+          <path d="M0,-36 C22,-38 38,-20 34,0 C38,22 20,38 0,34 C-22,38 -38,20 -34,0 C-38,-22 -20,-38 0,-36 Z" fill="url(#petalOuter)"/>
+          <path d="M-24,-18 C-10,-34 14,-34 24,-16 C34,-2 28,22 12,26 C-4,32 -26,24 -28,6 C-32,-8 -28,-14 -24,-18 Z" fill="url(#petalMid)" opacity="0.95"/>
+          <ellipse cx="-12" cy="-8" rx="16" ry="13" transform="rotate(-25 -12 -8)" fill="url(#petalMid)"/>
+          <ellipse cx="13" cy="-7" rx="16" ry="13" transform="rotate(25 13 -7)" fill="url(#petalMid)"/>
+          <ellipse cx="-11" cy="11" rx="15" ry="12" transform="rotate(20 -11 11)" fill="url(#petalInner)" opacity="0.9"/>
+          <ellipse cx="11" cy="11" rx="15" ry="12" transform="rotate(-20 11 11)" fill="url(#petalInner)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="14" fill="url(#petalInner)"/>
+          <path d="M-8,-4 Q0,-12 8,-4 Q10,6 0,9 Q-10,6 -8,-4 Z" fill="#fff0f5"/>
+          <circle cx="-2" cy="-1" r="1.8" fill="#ffb703"/>
+          <circle cx="2" cy="-1" r="1.8" fill="#ffb703"/>
+          <circle cx="0" cy="2" r="2" fill="#fb8500"/>
         </g>
-        <g transform="translate(144,94) scale(0.84)">
-          <circle r="30" fill="url(#p2)"/>
-          <circle cx="-11" cy="-7" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="12" cy="-6" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="0" cy="10" r="17" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="0" cy="0" r="12" fill="#ffc2d1"/>
-          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
+
+        <g transform="translate(172,108) scale(0.86)">
+          <path d="M0,-36 C22,-38 38,-20 34,0 C38,22 20,38 0,34 C-22,38 -38,20 -34,0 C-38,-22 -20,-38 0,-36 Z" fill="url(#petalOuter)"/>
+          <path d="M-24,-18 C-10,-34 14,-34 24,-16 C34,-2 28,22 12,26 C-4,32 -26,24 -28,6 C-32,-8 -28,-14 -24,-18 Z" fill="url(#petalMid)" opacity="0.95"/>
+          <ellipse cx="-12" cy="-8" rx="16" ry="13" transform="rotate(-25 -12 -8)" fill="url(#petalMid)"/>
+          <ellipse cx="13" cy="-7" rx="16" ry="13" transform="rotate(25 13 -7)" fill="url(#petalMid)"/>
+          <ellipse cx="-11" cy="11" rx="15" ry="12" transform="rotate(20 -11 11)" fill="url(#petalInner)" opacity="0.9"/>
+          <ellipse cx="11" cy="11" rx="15" ry="12" transform="rotate(-20 11 11)" fill="url(#petalInner)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="14" fill="url(#petalInner)"/>
+          <path d="M-8,-4 Q0,-12 8,-4 Q10,6 0,9 Q-10,6 -8,-4 Z" fill="#fff0f5"/>
+          <circle cx="-2" cy="-1" r="1.8" fill="#ffb703"/>
+          <circle cx="2" cy="-1" r="1.8" fill="#ffb703"/>
+          <circle cx="0" cy="2" r="2" fill="#fb8500"/>
         </g>
-        <g transform="translate(62,120) scale(0.62)">
-          <circle r="24" fill="url(#p1)"/>
-          <circle cx="-6" cy="-4" r="13" fill="#ffc2d1"/>
-          <circle cx="6" cy="4" r="12" fill="#ffe5ec"/>
+
+        <g transform="translate(130,80)">
+          <path d="M0,-42 C26,-44 44,-24 40,0 C44,26 24,44 0,40 C-26,44 -44,24 -40,0 C-44,-26 -24,-44 0,-42 Z" fill="url(#petalOuter)"/>
+          <ellipse cx="-18" cy="-12" rx="20" ry="16" transform="rotate(-30 -18 -12)" fill="url(#petalMid)"/>
+          <ellipse cx="18" cy="-12" rx="20" ry="16" transform="rotate(30 18 -12)" fill="url(#petalMid)"/>
+          <ellipse cx="-16" cy="15" rx="19" ry="15" transform="rotate(25 -16 15)" fill="url(#petalMid)"/>
+          <ellipse cx="16" cy="15" rx="19" ry="15" transform="rotate(-25 16 15)" fill="url(#petalMid)"/>
+          <ellipse cx="0" cy="-18" rx="18" ry="14" fill="url(#petalInner)" opacity="0.95"/>
+          <ellipse cx="-13" cy="2" rx="16" ry="14" fill="url(#petalInner)" opacity="0.95"/>
+          <ellipse cx="13" cy="2" rx="16" ry="14" fill="url(#petalInner)" opacity="0.95"/>
+          <ellipse cx="0" cy="14" rx="16" ry="13" fill="url(#petalInner)" opacity="0.95"/>
+          <circle cx="0" cy="0" r="14" fill="#ffe5ec"/>
+          <path d="M-9,-5 Q0,-14 9,-5 Q12,6 0,10 Q-12,6 -9,-5 Z" fill="#ffffff"/>
+          <circle cx="-3" cy="-2" r="2" fill="#ffb703"/>
+          <circle cx="3" cy="-2" r="2" fill="#ffb703"/>
+          <circle cx="0" cy="2" r="2.2" fill="#fb8500"/>
+          <circle cx="-2" cy="3" r="1.5" fill="#ffd166"/>
+          <circle cx="2" cy="3" r="1.5" fill="#ffd166"/>
         </g>
-        <g transform="translate(158,120) scale(0.62)">
-          <circle r="24" fill="url(#p1)"/>
-          <circle cx="-6" cy="-4" r="13" fill="#ffc2d1"/>
-          <circle cx="6" cy="4" r="12" fill="#ffe5ec"/>
+
+        <g transform="translate(72,140) scale(0.64)">
+          <circle r="30" fill="url(#petalOuter)"/>
+          <ellipse cx="-10" cy="-6" rx="16" ry="13" fill="url(#petalMid)"/>
+          <ellipse cx="10" cy="6" rx="16" ry="13" fill="url(#petalInner)"/>
+          <circle cx="0" cy="0" r="10" fill="#fff0f5"/>
         </g>
-        <path d="M96 154 Q110 162 124 154" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M110 158 L98 176 M110 158 L122 176" stroke="#ff8fab" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(188,140) scale(0.64)">
+          <circle r="30" fill="url(#petalOuter)"/>
+          <ellipse cx="10" cy="-6" rx="16" ry="13" fill="url(#petalMid)"/>
+          <ellipse cx="-10" cy="6" rx="16" ry="13" fill="url(#petalInner)"/>
+          <circle cx="0" cy="0" r="10" fill="#fff0f5"/>
+        </g>
+
+        <path d="M112 176 Q130 186 148 176" stroke="url(#ribbonGrad)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <path d="M130 181 C116 172 108 182 124 185 Z" fill="#ff8fab"/>
+        <path d="M130 181 C144 172 152 182 136 185 Z" fill="#ff8fab"/>
+        <path d="M130 182 L115 204 M130 182 L145 204" stroke="url(#ribbonGrad)" stroke-width="3.8" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="card-badge">4 января • С 17-летием, Мухае</div>
@@ -313,7 +366,7 @@
   ];
 
   function init3DHeart() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = window.innerWidth;
     var H = window.innerHeight;
     canvas.width = W * dpr;
@@ -321,30 +374,29 @@
     ctx.scale(dpr, dpr);
 
     var cx = W / 2;
-    var cy = H / 2 - 20;
-    var baseScale = Math.min(W * 0.025, 11.2);
-    var fov = 340;
+    var cy = H / 2 - 22;
+    var baseScale = Math.min(W * 0.026, 11.6);
+    var fov = 360;
 
+    // Разреженная сетка чтобы слова были крупными и не наезжали друг на друга
     var points = [];
     var phraseIdx = 0;
+    var layers = 14;
 
-    // Строим объемную 3D-поверхность сердца по слоям
-    var layers = 26;
     for (var i = 1; i < layers; i++) {
       var v = (i / layers) * Math.PI;
       var sinV = Math.sin(v);
       var cosV = Math.cos(v);
 
-      var countInRing = Math.max(4, Math.round(sinV * 24));
+      var countInRing = Math.max(3, Math.round(sinV * 11));
       for (var j = 0; j < countInRing; j++) {
-        var u = (j / countInRing) * Math.PI * 2;
+        var u = (j / countInRing) * Math.PI * 2 + (i % 2) * 0.28;
         var hx = 16 * Math.pow(Math.sin(u), 3);
         var hy = 13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u);
 
-        // Объем по оси Z с сужением к краям и верхушкам
         var x3d = hx * sinV;
-        var y3d = -(hy * sinV + 2.2);
-        var z3d = cosV * 7.8 * (0.45 + 0.55 * Math.sin(u) * Math.sin(u));
+        var y3d = -(hy * sinV + 2.0);
+        var z3d = cosV * 8.2 * (0.45 + 0.55 * Math.sin(u) * Math.sin(u));
 
         var txt = PHRASES[phraseIdx % PHRASES.length];
         if (points.length === 0) txt = 'Я тебя люблю';
@@ -356,28 +408,42 @@
           y: y3d,
           z: z3d,
           text: txt,
-          delay: points.length * 7
+          delay: points.length * 14
         });
       }
     }
 
-    // Внутренние светящиеся частицы для глубины объема
+    // Светящиеся частицы объема и фоновые звезды
     var dust = [];
-    for (var d = 0; d < 90; d++) {
+    for (var d = 0; d < 95; d++) {
       var du = Math.random() * Math.PI * 2;
       var dv = Math.random() * Math.PI;
-      var dr = Math.random() * 0.85;
+      var dr = 0.2 + Math.random() * 0.78;
       var dhx = 16 * Math.pow(Math.sin(du), 3) * Math.sin(dv) * dr;
       var dhy = -(13 * Math.cos(du) - 5 * Math.cos(2 * du) - 2 * Math.cos(3 * du) - Math.cos(4 * du)) * Math.sin(dv) * dr - 2;
-      var dhz = Math.cos(dv) * 7.2 * dr;
-      dust.push({ x: dhx, y: dhy, z: dhz, size: Math.random() * 1.8 + 0.7 });
+      var dhz = Math.cos(dv) * 7.8 * dr;
+      dust.push({ x: dhx, y: dhy, z: dhz, size: Math.random() * 1.9 + 0.8 });
     }
 
+    // Заранее кешируем палитру цветов для 120 FPS без лишних расчетов в кадре
+    var colorPalette = [];
+    for (var c = 0; c <= 100; c++) {
+      var k = c / 100;
+      var r = Math.round(165 + k * 90);
+      var g = Math.round(16 + k * 84);
+      var b = Math.round(42 + k * 96);
+      colorPalette.push('rgb(' + r + ',' + g + ',' + b + ')');
+    }
+
+    // Фиксированный четкий шрифт без дергания на каждом кадре
+    var baseFontSize = Math.max(10.5, Math.min(12.5, W / 34));
+    ctx.font = '600 ' + baseFontSize + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     var startTime = performance.now();
-    var buildDuration = points.length * 7 + 500;
+    var buildDuration = points.length * 14 + 450;
+    var renderList = new Array(points.length + dust.length);
 
     function render(now) {
       if (letterOpened) return;
@@ -389,28 +455,18 @@
         nextHint.classList.add('show');
       }
 
-      var rotY = elapsed * 0.00075;
-      var rotX = Math.sin(elapsed * 0.0005) * 0.14;
-      var beat = elapsed > buildDuration ? 1 + Math.sin((elapsed - buildDuration) * 0.0032) * 0.045 : 1;
+      var rotY = elapsed * 0.00068;
+      var rotX = Math.sin(elapsed * 0.00045) * 0.12;
+      var beat = elapsed > buildDuration ? 1 + Math.sin((elapsed - buildDuration) * 0.0032) * 0.042 : 1;
 
       var cosY = Math.cos(rotY);
       var sinY = Math.sin(rotY);
       var cosX = Math.cos(rotX);
       var sinX = Math.sin(rotX);
 
-      // Мягкое объемное свечение в центре сердца
-      var glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, baseScale * 17 * beat);
-      glow.addColorStop(0, 'rgba(255, 36, 78, 0.26)');
-      glow.addColorStop(0.55, 'rgba(190, 14, 48, 0.09)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, baseScale * 17 * beat, 0, Math.PI * 2);
-      ctx.fill();
+      var count = 0;
+      var dustAlphaBase = Math.min(1, elapsed / 1000);
 
-      var renderList = [];
-
-      // Проекция внутренних частиц
       for (var d = 0; d < dust.length; d++) {
         var pt = dust[d];
         var px = pt.x * beat;
@@ -424,22 +480,24 @@
 
         var zWorld = rz2 * baseScale;
         var scale = fov / (fov + zWorld);
-        renderList.push({
-          type: 'dot',
+        renderList[count++] = {
+          isWord: false,
           sx: cx + rx * baseScale * scale,
           sy: cy + ry * baseScale * scale,
           z: zWorld,
           scale: scale,
-          size: pt.size
-        });
+          size: pt.size,
+          alpha: dustAlphaBase
+        };
       }
 
-      // Проекция слов на 3D-сердце
       for (var i = 0; i < points.length; i++) {
         var p = points[i];
         if (elapsed < p.delay) continue;
 
-        var appear = Math.min(1, (elapsed - p.delay) / 380);
+        var appear = (elapsed - p.delay) / 360;
+        if (appear > 1) appear = 1;
+
         var px = p.x * beat;
         var py = p.y * beat;
         var pz = p.z * beat;
@@ -452,53 +510,47 @@
         var zWorld = rz2 * baseScale;
         var scale = fov / (fov + zWorld);
 
-        renderList.push({
-          type: 'word',
+        renderList[count++] = {
+          isWord: true,
           sx: cx + rx * baseScale * scale,
           sy: cy + ry * baseScale * scale,
           z: zWorld,
           scale: scale,
           text: p.text,
-          appear: appear
-        });
+          alpha: appear
+        };
       }
 
-      // Сортировка от дальних точек к ближним для настоящего 3D-объема
-      renderList.sort(function(a, b) { return b.z - a.z; });
+      var activeItems = renderList.slice(0, count);
+      activeItems.sort(function(a, b) { return b.z - a.z; });
 
-      for (var k = 0; k < renderList.length; k++) {
-        var item = renderList[k];
-        // Глубина от 0 (дальний край) до 1 (передний план)
-        var depth = Math.max(0, Math.min(1, (110 - item.z) / 220));
+      for (var k = 0; k < activeItems.length; k++) {
+        var item = activeItems[k];
+        var depth = (115 - item.z) / 230;
+        if (depth < 0) depth = 0;
+        if (depth > 1) depth = 1;
 
-        if (item.type === 'dot') {
-          var dAlpha = (0.15 + depth * 0.55) * Math.min(1, elapsed / 1200);
-          ctx.fillStyle = 'rgba(255, 110, 140, ' + dAlpha + ')';
+        if (!item.isWord) {
+          ctx.globalAlpha = (0.14 + depth * 0.5) * item.alpha;
+          ctx.fillStyle = '#ff7597';
           ctx.beginPath();
-          ctx.arc(item.sx, item.sy, item.size * item.scale, 0, Math.PI * 2);
+          ctx.arc(item.sx, item.sy, item.size * item.scale, 0, 6.28318);
           ctx.fill();
         } else {
-          var fSize = Math.max(5.5, 9.4 * item.scale);
-          ctx.font = (depth > 0.65 ? '600 ' : '400 ') + fSize.toFixed(1) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          // Скрываем слишком дальние задние слова чтобы не перекрывали передний план
+          if (depth < 0.22) continue;
 
-          var alpha = (0.16 + depth * 0.84) * item.appear;
-          var r = Math.round(150 + depth * 105);
-          var g = Math.round(12 + depth * 68);
-          var b = Math.round(36 + depth * 82);
-
-          if (depth > 0.78) {
-            ctx.shadowColor = 'rgba(255, 70, 105, ' + ((depth - 0.78) * 2.5) + ')';
-            ctx.shadowBlur = 8;
-          } else {
-            ctx.shadowBlur = 0;
-          }
-
-          ctx.fillStyle = 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
-          ctx.fillText(item.text, item.sx, item.sy);
+          ctx.save();
+          ctx.translate(item.sx, item.sy);
+          ctx.scale(item.scale, item.scale);
+          ctx.globalAlpha = (0.18 + depth * 0.82) * item.alpha;
+          ctx.fillStyle = colorPalette[Math.round(depth * 100)];
+          ctx.fillText(item.text, 0, 0);
+          ctx.restore();
         }
       }
 
-      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
       requestAnimationFrame(render);
     }
 
