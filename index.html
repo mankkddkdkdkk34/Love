@@ -7,7 +7,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
-    width: 100%; height: 100%; background: #020104; color: #fff;
+    width: 100%; height: 100%; background: #000; color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
   }
@@ -20,7 +20,7 @@
   .screen.fade { opacity: 0; transform: scale(1.03); pointer-events: none; }
   #s1 {
     padding: 28px; text-align: center; z-index: 30;
-    background: radial-gradient(circle at 50% 38%, #220611 0%, #020104 76%);
+    background: radial-gradient(circle at 50% 38%, #220611 0%, #000 76%);
   }
   .glow-heart {
     font-size: 58px; margin-bottom: 18px;
@@ -40,7 +40,7 @@
     cursor: pointer; position: relative; z-index: 50;
   }
   #s2 { background: #000; z-index: 20; }
-  #s3 { background: #010004; z-index: 15; }
+  #s3 { background: #000; z-index: 15; }
   canvas.full { display: block; width: 100vw; height: 100vh; }
   .saturn-caption {
     position: fixed; top: 44px; left: 0; right: 0; text-align: center;
@@ -48,10 +48,10 @@
   }
   .saturn-caption.show { opacity: 1; }
   .saturn-caption h2 {
-    font-size: 20px; font-weight: 600; color: #fff;
-    text-shadow: 0 0 22px rgba(255, 160, 200, 0.85); margin-bottom: 6px;
+    font-size: 20px; font-weight: 600; color: #fff8eb;
+    text-shadow: 0 0 22px rgba(255, 190, 110, 0.85); margin-bottom: 6px;
   }
-  .saturn-caption p { font-size: 13px; color: rgba(255, 225, 240, 0.72); }
+  .saturn-caption p { font-size: 13px; color: rgba(255, 230, 195, 0.72); }
   .hint-pill {
     position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%);
     padding: 12px 26px; background: rgba(255, 46, 85, 0.22);
@@ -59,6 +59,11 @@
     color: #ffd6e0; font-size: 14px; font-weight: 500; white-space: nowrap;
     opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
     cursor: pointer; z-index: 50; backdrop-filter: blur(8px);
+  }
+  .hint-pill.gold {
+    background: rgba(255, 185, 95, 0.16);
+    border-color: rgba(255, 200, 120, 0.55);
+    color: #ffe8c8;
   }
   .hint-pill.show { opacity: 1; pointer-events: auto; }
   #s4 {
@@ -85,28 +90,24 @@
 </head>
 <body>
 <audio id="bgm" src="song.mp3" preload="auto" loop></audio>
-
 <div class="screen active" id="s1" onclick="goStep2()">
   <div class="glow-heart">🤍</div>
   <div class="t1">С 17-летием, Мухае</div>
   <div class="sub1">Я сделал для тебя кое-что особенное… нажми, чтобы открыть</div>
   <button type="button" class="btn-main" onclick="event.stopPropagation(); goStep2();">Открыть подарок</button>
 </div>
-
 <div class="screen" id="s2">
   <canvas class="full" id="cHeart" onclick="onHeartTap()"></canvas>
   <button type="button" class="hint-pill" id="btn2" onclick="event.stopPropagation(); onHeartTap();">Нажми на сердце ✨</button>
 </div>
-
 <div class="screen" id="s3">
   <canvas class="full" id="cSaturn"></canvas>
   <div class="saturn-caption" id="satCap">
     <h2>Ты — моя целая вселенная, Мухае 🤍</h2>
-    <p>Покрути космос пальцем, а затем нажми кнопку ниже</p>
+    <p>Покрути планету пальцем, а затем нажми кнопку ниже</p>
   </div>
-  <button type="button" class="hint-pill" id="btn3" onclick="event.stopPropagation(); goStep4();">Открыть письмо и цветы 💌</button>
+  <button type="button" class="hint-pill gold" id="btn3" onclick="event.stopPropagation(); goStep4();">Открыть письмо и цветы 💌</button>
 </div>
-
 <div class="screen" id="s4">
   <div class="card">
     <canvas id="cPeony"></canvas>
@@ -114,7 +115,6 @@
     <div id="letterBody"></div>
   </div>
 </div>
-
 <script>
   var TEXTS = [
     "С днём рождения, милая Мухае ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.",
@@ -147,7 +147,7 @@
     if (heartMode === 'ready2d') {
       heartMode = 'to3d';
       morphStart = performance.now();
-      btn2.textContent = 'Нажми ещё раз, чтобы полететь во вселенную ✨';
+      btn2.textContent = 'Нажми ещё раз, чтобы увидеть вселенную ✨';
     } else if (heartMode === 'spin3d') {
       step = 3; s2.classList.add('fade');
       setTimeout(function() { s2.classList.remove('active'); s3.classList.add('active'); runSaturn(); }, 550);
@@ -161,15 +161,14 @@
       requestAnimationFrame(function() { s4.classList.add('vis'); runPeonies(); });
     }, 550);
   }
+
   function runHeart() {
     var canvas = document.getElementById('cHeart'), ctx = canvas.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 3), W = window.innerWidth, H = window.innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.scale(dpr, dpr);
-    var cx = W / 2, cy = H / 2 - 20;
-    var scaleX = Math.min(W * 0.43, 175), scaleY = scaleX * 1.02;
+    var cx = W / 2, cy = H / 2 - 22;
+    var scaleX = Math.min(W * 0.43, 176), scaleY = scaleX * 1.03;
     var fontSize = Math.max(6.2, Math.min(7.5, W / 50));
-    ctx.font = '500 ' + fontSize + 'px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textBaseline = 'middle';
 
     var PHRASES = [
       'Я тебя люблю','Ман туро дӯст медорам','I love you','Te amo','Je t’aime','Ti amo','사랑해',
@@ -179,42 +178,28 @@
       'მიყვარხარ','Ես քեզ սիրում եմ','אני אוהב אותך','Miluji tě','Szeretlek','Ma armastan sind','Ljubim te'
     ];
     function heartEq(nx, ny) { var x = nx, y = ny + 0.12, a = x * x + y * y - 1; return a * a * a - x * x * y * y * y; }
-    function getShade(i) { var m = i % 3; return m === 0 ? {r:235,g:28,b:58} : (m === 1 ? {r:185,g:18,b:46} : {r:255,g:65,b:95}); }
+    function getShade(i) { var m = i % 3; return m === 0 ? {r:225,g:22,b:50} : (m === 1 ? {r:175,g:14,b:40} : {r:255,g:52,b:82}); }
 
-    var cells = new Array(), pIdx = 0, rowH = fontSize * 1.95, gap = fontSize * 1.05;
-    for (var ny = 1.06; ny >= -1.24; ny -= rowH / scaleY) {
-      var spans = new Array(), inS = false, sStart = -1.2;
-      for (var nx = -1.22; nx <= 1.22; nx += 0.004) {
-        var ins = heartEq(nx, ny) <= -0.015;
-        if (ins && !inS) { inS = true; sStart = nx; }
-        else if (!ins && inS) { inS = false; spans.push({ x1: sStart, x2: nx - 0.004 }); }
-      }
-      if (inS) spans.push({ x1: sStart, x2: 1.22 });
-      for (var s = 0; s < spans.length; s++) {
-        var pxS = cx + spans.at(s).x1 * scaleX, pxE = cx + spans.at(s).x2 * scaleX, avW = pxE - pxS;
-        if (avW < 16) continue;
-        var rWords = new Array(), uW = 0, tries = 0;
-        while (tries < PHRASES.length) {
-          var txt = PHRASES.at(pIdx % PHRASES.length), w = ctx.measureText(txt).width;
-          var need = rWords.length === 0 ? w : w + gap;
-          if (uW + need <= avW) { rWords.push({ text: txt, w: w }); uW += need; pIdx++; tries = 0; }
-          else { pIdx++; tries++; }
-        }
-        var curX = pxS + (avW - uW) / 2, py = cy - ny * scaleY;
-        for (var k = 0; k < rWords.length; k++) {
-          var it = rWords.at(k), wCX = curX + it.w / 2, nX = (wCX - cx) / scaleX, nY = -(py - cy) / scaleY;
+    // 10 ровных вертикальных колонок как в последнем видео, обрезанных строго по кривой сердца
+    var cols = 10, rows = 28, cells = new Array(), pIdx = 0;
+    for (var c = 0; c < cols; c++) {
+      var nx = -1.06 + (c / (cols - 1)) * 2.12;
+      for (var r = 0; r < rows; r++) {
+        var ny = 1.04 - (r / (rows - 1)) * 2.26;
+        var eq = heartEq(nx, ny);
+        if (eq <= -0.018) {
+          var x2d = cx + nx * scaleX;
+          var y2d = cy - ny * scaleY;
           // Заполнение с двух сторон (слева и справа от краёв) навстречу к центру
-          var sideDist = 1.2 - Math.abs(nX);
-          var vertOrder = 1.1 - nY;
-          var orderScore = sideDist * 2.4 + vertOrder * 0.65;
-          var shellZ = Math.sqrt(Math.max(0.01, 1 - Math.min(0.99, nX * nX * 0.78 + nY * nY * 0.68))) * 0.42;
-          var side = (cells.length % 2 === 0) ? 1 : -1;
+          var orderScore = (1.15 - Math.abs(nx)) * 2.6 + (1.1 - ny) * 0.55;
+          var zMax = Math.sqrt(Math.max(0.02, 1 - Math.min(0.98, nx * nx * 0.76 + ny * ny * 0.66))) * 0.46;
+          var side = ((c + r) % 2 === 0) ? 1 : -1;
           cells.push({
-            text: it.text, x2d: curX, y2d: py, w: it.w,
-            nx: nX, ny: -nY, nz: side * shellZ,
-            order: orderScore, rgb: getShade(cells.length), sp: 0
+            text: PHRASES.at(pIdx % PHRASES.length),
+            x2d: x2d, y2d: y2d, nx: nx, ny: -ny, nz: side * zMax,
+            order: orderScore, rgb: getShade(pIdx), sp: 0
           });
-          curX += it.w + gap;
+          pIdx++;
         }
       }
     }
@@ -222,7 +207,9 @@
     if (cells.length > 0) cells.at(0).text = 'Я тебя люблю';
     if (cells.length > 1) cells.at(1).text = 'Ман туро дӯст медорам';
 
-    var st = performance.now(), delay = 16, tot = cells.length * delay + 550, nextSp = tot, rotY = 0;
+    var st = performance.now(), delay = 14, tot = cells.length * delay + 550, nextSp = tot, rotY = 0;
+    ctx.textBaseline = 'middle';
+
     function renderH(now) {
       if (step !== 2) return;
       var el = now - st; ctx.clearRect(0, 0, W, H);
@@ -236,7 +223,7 @@
         rotY += 0.013 * mProg;
       }
 
-      if (el > tot && now >= nextSp && cells.length > 0) { cells.at(Math.floor(Math.random() * cells.length)).sp = now + 420; nextSp = now + 130; }
+      if (el > tot && now >= nextSp && cells.length > 0) { cells.at(Math.floor(Math.random() * cells.length)).sp = now + 420; nextSp = now + 120; }
 
       var cosY = Math.cos(rotY), sinY = Math.sin(rotY), scale3 = Math.min(W, H) * 0.36;
       var drawList = new Array();
@@ -245,16 +232,15 @@
         var c = cells.at(i), ws = i * delay;
         if (el < ws) continue;
         var age = el - ws, al = Math.min(1, age / 240);
-        var wm = age < 600 ? Math.max(0, 1 - Math.max(0, age - 140) / 460) : 0;
+        // Ярко-белая вспышка при появлении -> плавно в насыщенный красный
+        var wm = age < 680 ? Math.max(0, 1 - Math.max(0, age - 160) / 520) : 0;
         if (c.sp > now) wm = Math.max(wm, Math.sin(((c.sp - now) / 420) * Math.PI));
 
-        // В 2D сердце стоит ровно и без пульсации
-        var x2 = c.x2d + c.w / 2, y2 = c.y2d;
         var rx = c.nx * cosY - c.nz * sinY, rz = c.nx * sinY + c.nz * cosY;
         var depth = 3.2 / (3.2 + rz);
         var x3 = cx + rx * scale3 * depth, y3 = cy + c.ny * scale3 * depth;
 
-        var fx = x2 + (x3 - x2) * mProg, fy = y2 + (y3 - y2) * mProg;
+        var fx = c.x2d + (x3 - c.x2d) * mProg, fy = c.y2d + (y3 - c.y2d) * mProg;
         var fDepth = 1 + (depth - 1) * mProg;
         var front = mProg > 0.05 ? Math.max(0.24, Math.min(1, (fDepth - 0.78) * 2.6)) : 1;
         drawList.push({ x: fx, y: fy, z: rz * mProg, depth: fDepth, front: front, al: al, wm: wm, rgb: c.rgb, text: c.text });
@@ -266,8 +252,8 @@
         var d = drawList.at(j);
         ctx.font = '500 ' + (fontSize * d.depth).toFixed(1) + 'px -apple-system, BlinkMacSystemFont, sans-serif';
         var r = Math.round(d.rgb.r + (255 - d.rgb.r) * d.wm), g = Math.round(d.rgb.g + (255 - d.rgb.g) * d.wm), b = Math.round(d.rgb.b + (255 - d.rgb.b) * d.wm);
-        ctx.shadowColor = d.wm > 0.35 ? 'rgba(255,255,255,' + (d.wm * 0.9) + ')' : 'transparent';
-        ctx.shadowBlur = d.wm > 0.35 ? 9 * d.wm : 0;
+        ctx.shadowColor = d.wm > 0.35 ? 'rgba(255,255,255,' + (d.wm * 0.95) + ')' : 'transparent';
+        ctx.shadowBlur = d.wm > 0.35 ? 10 * d.wm : 0;
         ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (d.al * d.front) + ')';
         ctx.fillText(d.text, d.x, d.y);
       }
@@ -279,8 +265,8 @@
     var canvas = document.getElementById('cSaturn'), ctx = canvas.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 3), W = window.innerWidth, H = window.innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.scale(dpr, dpr);
-    var cx = W / 2, cy = H / 2 + 12, R = Math.min(W, H) * 0.16;
-    var rotY = 0, tilt = 0.36, drag = false, lastX = 0, lastY = 0, capShown = false;
+    var cx = W / 2, cy = H / 2 + 12, R = Math.min(W, H) * 0.155;
+    var rotY = 0, tilt = 0.34, drag = false, lastX = 0, lastY = 0, capShown = false;
 
     canvas.ontouchstart = function(e) { drag = true; lastX = e.touches.item(0).clientX; lastY = e.touches.item(0).clientY; };
     canvas.ontouchmove = function(e) {
@@ -292,34 +278,35 @@
     };
     canvas.ontouchend = function() { drag = false; };
 
-    // Звёзды, галактика, прозрачная сфера планеты и кольца — всё из частиц
     var stars = new Array();
-    for (var i = 0; i < 360; i++) {
-      stars.push({ sx: cx, sy: cy, tx: Math.random() * W, ty: Math.random() * H, r: 0.4 + Math.random() * 1.7, ph: Math.random() * 6.28, clr: i % 4 === 0 ? '#ffd6e0' : (i % 6 === 0 ? '#bde0fe' : '#ffffff') });
+    for (var i = 0; i < 420; i++) {
+      stars.push({
+        sx: cx, sy: cy, tx: Math.random() * W, ty: Math.random() * H,
+        r: 0.35 + Math.random() * 1.5, ph: Math.random() * 6.28,
+        clr: i % 4 === 0 ? '#ffe5b4' : (i % 7 === 0 ? '#cce5ff' : '#ffffff')
+      });
     }
 
-    var galPts = new Array();
-    for (var g = 0; g < 650; g++) {
-      var arm = g % 3, dist = R * (1.15 + Math.random() * 2.8), ang = arm * 2.094 + dist * 0.016 + (Math.random() - 0.5) * 0.5;
-      galPts.push({ ang: ang, rad: dist, sRad: Math.max(W, H) * (0.7 + Math.random() * 0.5), spd: 0.0014, sz: 0.8 + Math.random() * 1.4, clr: g % 3 === 0 ? 'rgba(199,125,255,0.5)' : (g % 3 === 1 ? 'rgba(255,143,171,0.45)' : 'rgba(144,224,239,0.4)') });
-    }
-
-    // Полупрозрачная сфера Сатурна из 420 светящихся точек
     var planetPts = new Array();
-    for (var p = 0; p < 420; p++) {
+    for (var p = 0; p < 650; p++) {
       var u = Math.random(), v = Math.random();
       var theta = 2 * Math.PI * u, phi = Math.acos(2 * v - 1);
       var px = Math.sin(phi) * Math.cos(theta), py = Math.cos(phi), pz = Math.sin(phi) * Math.sin(theta);
-      var bandClr = Math.abs(py) < 0.22 ? 'rgba(255, 225, 238, 0.72)' : (py > 0 ? 'rgba(255, 117, 143, 0.65)' : 'rgba(157, 78, 221, 0.65)');
-      planetPts.push({ x: px, y: py, z: pz, sRad: 180 + Math.random() * 220, sAng: Math.random() * 6.28, clr: bandClr });
+      var band = Math.abs(py);
+      var clr = band < 0.18 ? 'rgba(255, 248, 225, 0.85)' : (band < 0.45 ? 'rgba(255, 195, 110, 0.72)' : (band < 0.75 ? 'rgba(235, 145, 65, 0.62)' : 'rgba(180, 95, 40, 0.55)'));
+      planetPts.push({ x: px, y: py, z: pz, sRad: 200 + Math.random() * 240, sAng: Math.random() * 6.28, clr: clr });
     }
 
     var ringPts = new Array();
-    for (var j = 0; j < 780; j++) {
+    for (var j = 0; j < 1100; j++) {
       var ang = Math.random() * 6.283;
-      var band = j % 4 === 0 ? (1.30 + Math.random() * 0.24) : (j % 4 === 1 ? (1.60 + Math.random() * 0.36) : (2.04 + Math.random() * 0.58));
-      var rad = R * band, isH = j % 26 === 0;
-      ringPts.push({ ang: ang, rad: rad, sRad: 220 + Math.random() * 260, spd: 0.003 + (R / rad) * 0.0045, sz: isH ? 9 : 0.9 + Math.random() * 1.4, heart: isH, clr: j % 3 === 0 ? '#fff0f3' : (j % 3 === 1 ? '#ff8fab' : '#c77dff') });
+      var isInner = j % 3 !== 0;
+      var rad = isInner ? R * (1.28 + Math.random() * 0.60) : R * (2.02 + Math.random() * 0.53);
+      var clr = isInner ? (j % 2 === 0 ? 'rgba(255, 225, 165, 0.78)' : 'rgba(245, 175, 95, 0.68)') : 'rgba(255, 240, 200, 0.58)';
+      ringPts.push({
+        ang: ang, rad: rad, sRad: 240 + Math.random() * 280,
+        spd: 0.0028 + (R / rad) * 0.0042, sz: 0.75 + Math.random() * 1.25, clr: clr
+      });
     }
 
     var stTime = performance.now();
@@ -330,17 +317,13 @@
       if (build >= 0.85 && !capShown) { capShown = true; satCap.classList.add('show'); btn3.classList.add('show'); }
 
       ctx.clearRect(0, 0, W, H);
-
-      // Мягкая аура галактики проявляется по мере сборки частиц
       ctx.globalAlpha = ease;
-      var g1 = ctx.createRadialGradient(cx - W * 0.16, cy - H * 0.14, 10, cx - W * 0.16, cy - H * 0.14, W * 0.85);
-      g1.addColorStop(0, 'rgba(114, 9, 183, 0.32)'); g1.addColorStop(0.5, 'rgba(58, 12, 163, 0.14)'); g1.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
-      var g2 = ctx.createRadialGradient(cx + W * 0.2, cy + H * 0.18, 10, cx + W * 0.2, cy + H * 0.18, W * 0.75);
-      g2.addColorStop(0, 'rgba(255, 42, 85, 0.24)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      var neb = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, Math.max(W, H) * 0.75);
+      neb.addColorStop(0, 'rgba(255, 180, 90, 0.16)');
+      neb.addColorStop(0.45, 'rgba(160, 95, 45, 0.08)');
+      neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = neb; ctx.fillRect(0, 0, W, H);
 
-      // Звёзды разлетаются из центра на свои орбиты
       for (var i = 0; i < stars.length; i++) {
         var st = stars.at(i), sx = st.sx + (st.tx - st.sx) * ease, sy = st.sy + (st.ty - st.sy) * ease;
         ctx.globalAlpha = ease * (0.2 + 0.8 * Math.abs(Math.sin(now * 0.0018 + st.ph)));
@@ -348,61 +331,46 @@
       }
       ctx.globalAlpha = 1;
 
-      if (!drag) rotY += 0.0038;
+      if (!drag) rotY += 0.0036;
       var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-
-      // Спиральные рукава галактики слетаются в центр
-      for (var g = 0; g < galPts.length; g++) {
-        var gp = galPts.at(g); gp.ang += gp.spd;
-        var curRad = gp.rad + (gp.sRad - gp.rad) * (1 - ease);
-        var ga = gp.ang + rotY * 0.5 + (1 - ease) * 3, gx = cx + Math.cos(ga) * curRad, gy = cy + Math.sin(ga) * curRad * Math.sin(tilt * 1.15);
-        ctx.fillStyle = gp.clr; ctx.beginPath(); ctx.arc(gx, gy, gp.sz, 0, 6.283); ctx.fill();
-      }
-
       var back = new Array(), front = new Array();
 
-      // Точки полупрозрачной сферы Сатурна
       for (var p = 0; p < planetPts.length; p++) {
         var pt = planetPts.at(p);
         var rx = pt.x * cosY - pt.z * sinY, rz = pt.x * sinY + pt.z * cosY;
         var ry = pt.y * Math.cos(tilt * 0.35) - rz * Math.sin(tilt * 0.35);
         var swirl = (1 - ease) * pt.sRad, sa = pt.sAng + el * 3 * (1 - ease);
-        var obj = { x: cx + rx * R + Math.cos(sa) * swirl, y: cy + ry * R + Math.sin(sa) * swirl, z: rz * R, sz: 1.45, heart: false, clr: pt.clr };
+        var obj = { x: cx + rx * R + Math.cos(sa) * swirl, y: cy + ry * R + Math.sin(sa) * swirl, z: rz * R, sz: 1.35, clr: pt.clr };
         if (rz < 0) back.push(obj); else front.push(obj);
       }
 
-      // Точки колец и сердечек
       for (var j = 0; j < ringPts.length; j++) {
         var rPt = ringPts.at(j); rPt.ang += rPt.spd;
         var curR = rPt.rad + (rPt.sRad - rPt.rad) * (1 - ease);
         var a = rPt.ang + rotY + (1 - ease) * 2.5, px = Math.cos(a) * curR, pz = Math.sin(a) * curR, py = pz * Math.sin(tilt);
-        var objR = { x: cx + px, y: cy + py, z: pz, sz: rPt.sz, heart: rPt.heart, clr: rPt.clr };
+        var objR = { x: cx + px, y: cy + py, z: pz, sz: rPt.sz, clr: rPt.clr };
         if (pz < 0) back.push(objR); else front.push(objR);
       }
 
       function drawList(list) {
         for (var k = 0; k < list.length; k++) {
           var o = list.at(k); ctx.fillStyle = o.clr;
-          if (o.heart) { ctx.font = '10px sans-serif'; ctx.fillText('🤍', o.x - 5, o.y + 3); }
-          else { ctx.beginPath(); ctx.arc(o.x, o.y, o.sz, 0, 6.283); ctx.fill(); }
+          ctx.beginPath(); ctx.arc(o.x, o.y, o.sz, 0, 6.283); ctx.fill();
         }
       }
 
       drawList(back);
-
-      // Прозрачная светящаяся аура внутри планеты
-      var halo = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.35);
-      halo.addColorStop(0, 'rgba(255, 160, 195, ' + (0.28 * ease) + ')');
-      halo.addColorStop(0.6, 'rgba(157, 78, 221, ' + (0.16 * ease) + ')');
-      halo.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.35, 0, 6.283); ctx.fill();
+      var core = ctx.createRadialGradient(cx, cy, R * 0.05, cx, cy, R * 1.25);
+      core.addColorStop(0, 'rgba(255, 240, 195, ' + (0.35 * ease) + ')');
+      core.addColorStop(0.55, 'rgba(235, 150, 65, ' + (0.18 * ease) + ')');
+      core.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = core; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, 6.283); ctx.fill();
 
       drawList(front);
       requestAnimationFrame(renderS);
     }
     requestAnimationFrame(renderS);
   }
-
   function runPeonies() {
     var canvas = document.getElementById('cPeony'), ctx = canvas.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 3), W = 270, H = 225;
