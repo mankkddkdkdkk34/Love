@@ -1,319 +1,201 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>С 17-летием, Мухае 🤍</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    width: 100%; height: 100%;
-    background: #050204;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #intro {
-    position: fixed; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 28px;
-    text-align: center;
-    background: radial-gradient(circle at 50% 40%, #1d070f 0%, #050204 75%);
-    z-index: 20;
-    transition: opacity 0.65s ease, transform 0.65s ease;
-  }
-  #intro.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
-  .glow-heart {
-    font-size: 56px;
-    margin-bottom: 18px;
-    filter: drop-shadow(0 0 20px rgba(255, 42, 85, 0.8));
-    animation: softBeat 1.7s ease-in-out infinite;
-  }
-  @keyframes softBeat {
-    0%, 100% { transform: scale(1); }
-    18% { transform: scale(1.14); }
-    35% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
-  .intro-title {
-    font-size: 25px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 10px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 0.2s forwards;
-  }
-  .intro-sub {
-    font-size: 15px;
-    line-height: 1.5;
-    color: rgba(255, 220, 228, 0.8);
-    max-width: 285px;
-    margin-bottom: 30px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 0.5s forwards;
-  }
-  #openBtn {
-    padding: 15px 36px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(135deg, #ff2e55 0%, #b81132 100%);
-    border: none;
-    border-radius: 999px;
-    box-shadow: 0 8px 26px rgba(255, 46, 85, 0.45);
-    cursor: pointer;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 0.8s forwards;
-    transition: transform 0.15s ease;
-  }
-  #openBtn:active { transform: scale(0.95); }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  #heartScene {
-    position: fixed; inset: 0;
-    display: none;
-    align-items: center; justify-content: center;
-    background: #000;
-    z-index: 10;
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  #heartScene.active { display: flex; }
-  #heartScene.fade-out { opacity: 0; transform: scale(0.96); pointer-events: none; }
-  canvas { display: block; width: 100vw; height: 100vh; }
-  #nextHint {
-    position: fixed;
-    bottom: 34px;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    padding: 12px 24px;
-    background: rgba(255, 46, 85, 0.18);
-    border: 1px solid rgba(255, 77, 109, 0.55);
-    border-radius: 999px;
-    color: #ffd6e0;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    box-shadow: 0 0 20px rgba(255, 46, 85, 0.25);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.7s ease, transform 0.7s ease;
-    cursor: pointer;
-  }
-  #nextHint.show {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-    animation: pulseHint 2.2s ease-in-out infinite;
-  }
-  @keyframes pulseHint {
-    0%, 100% { box-shadow: 0 0 14px rgba(255, 46, 85, 0.25); }
-    50% { box-shadow: 0 0 24px rgba(255, 46, 85, 0.55); }
-  }
-  #letterScene {
-    position: fixed; inset: 0;
-    display: none;
-    align-items: center; justify-content: center;
-    padding: 16px;
-    background: radial-gradient(circle at 50% 18%, #220912 0%, #050204 82%);
-    z-index: 15;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-  }
-  #letterScene.active { display: flex; }
-  #letterScene.visible { opacity: 1; }
-  .card {
-    width: 100%;
-    max-width: 440px;
-    max-height: 90vh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 117, 143, 0.3);
-    border-radius: 24px;
-    padding: 20px 20px 26px;
-    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 46, 85, 0.14);
-    text-align: center;
-  }
-  .card::-webkit-scrollbar { width: 0; }
-  .peonies-wrap {
-    width: 190px;
-    height: 155px;
-    margin: 0 auto 10px;
-    filter: drop-shadow(0 8px 18px rgba(255, 105, 145, 0.35));
-    animation: floatBouquet 3.6s ease-in-out infinite;
-  }
-  @keyframes floatBouquet {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
-  }
-  .card-badge {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #ff8fa3;
-    background: rgba(255, 46, 85, 0.15);
-    padding: 5px 13px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  .card p {
-    font-size: 14.8px;
-    line-height: 1.62;
-    color: #f4e6ea;
-    margin-bottom: 13px;
-    text-align: left;
-    user-select: text;
-  }
-  .card p:last-child { margin-bottom: 0; font-weight: 600; color: #fff; }
-</style>
-</head>
-<body>
 
-<div id="intro">
-  <div class="glow-heart">🤍</div>
-  <div class="intro-title">С 17-летием, Мухае</div>
-  <div class="intro-sub">Я сделал для тебя кое-что особенное… нажми, чтобы открыть</div>
-  <button id="openBtn">Открыть подарок</button>
-</div>
+function runHeart() {
+  var canvas = document.getElementById('cHeart');
+  var ctx = canvas.getContext('2d');
 
-<div id="heartScene">
-  <canvas id="c"></canvas>
-  <button id="nextHint">Нажми на сердце, чтобы открыть письмо и цветы 🤍</button>
-</div>
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = window.innerWidth;
+  var H = window.innerHeight;
 
-<div id="letterScene">
-  <div class="card">
-    <div class="peonies-wrap">
-      <svg viewBox="0 0 220 185" width="100%" height="100%">
-        <defs>
-          <radialGradient id="p1" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#fff0f5"/>
-            <stop offset="45%" stop-color="#ff8fab"/>
-            <stop offset="100%" stop-color="#c9184a"/>
-          </radialGradient>
-          <radialGradient id="p2" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#ffe5ec"/>
-            <stop offset="50%" stop-color="#ff758f"/>
-            <stop offset="100%" stop-color="#a4133c"/>
-          </radialGradient>
-          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#52b788"/>
-            <stop offset="100%" stop-color="#1b4332"/>
-          </linearGradient>
-        </defs>
-        <path d="M110 175 Q105 130 82 92 M110 175 Q110 125 110 76 M110 175 Q116 130 142 95 M110 175 Q95 140 66 118 M110 175 Q125 140 156 116" stroke="#2d6a4f" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M84 128 C60 118 48 132 62 142 C72 148 84 138 84 128 Z" fill="url(#leaf)"/>
-        <path d="M136 126 C160 116 172 130 158 140 C148 146 136 136 136 126 Z" fill="url(#leaf)"/>
-        <path d="M72 98 C50 86 42 100 56 110 C64 115 72 106 72 98 Z" fill="url(#leaf)"/>
-        <path d="M148 98 C170 86 178 100 164 110 C156 115 148 106 148 98 Z" fill="url(#leaf)"/>
-        <g transform="translate(110,72)">
-          <circle r="32" fill="url(#p2)"/>
-          <circle cx="-12" cy="-8" r="18" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="13" cy="-7" r="18" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="-10" cy="11" r="17" fill="url(#p1)" opacity="0.88"/>
-          <circle cx="11" cy="10" r="17" fill="url(#p1)" opacity="0.88"/>
-          <circle cx="0" cy="0" r="15" fill="#ffb3c6"/>
-          <circle cx="0" cy="0" r="8" fill="#ffe5ec"/>
-          <circle cx="0" cy="0" r="3.5" fill="#ffd166"/>
-        </g>
-        <g transform="translate(76,94) scale(0.84)">
-          <circle r="30" fill="url(#p2)"/>
-          <circle cx="-11" cy="-7" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="12" cy="-6" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="0" cy="10" r="17" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="0" cy="0" r="12" fill="#ffc2d1"/>
-          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
-        </g>
-        <g transform="translate(144,94) scale(0.84)">
-          <circle r="30" fill="url(#p2)"/>
-          <circle cx="-11" cy="-7" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="12" cy="-6" r="17" fill="url(#p1)" opacity="0.92"/>
-          <circle cx="0" cy="10" r="17" fill="url(#p1)" opacity="0.9"/>
-          <circle cx="0" cy="0" r="12" fill="#ffc2d1"/>
-          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
-        </g>
-        <g transform="translate(62,120) scale(0.62)">
-          <circle r="24" fill="url(#p1)"/>
-          <circle cx="-6" cy="-4" r="13" fill="#ffc2d1"/>
-          <circle cx="6" cy="4" r="12" fill="#ffe5ec"/>
-        </g>
-        <g transform="translate(158,120) scale(0.62)">
-          <circle r="24" fill="url(#p1)"/>
-          <circle cx="-6" cy="-4" r="13" fill="#ffc2d1"/>
-          <circle cx="6" cy="4" r="12" fill="#ffe5ec"/>
-        </g>
-        <path d="M96 154 Q110 162 124 154" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M110 158 L98 176 M110 158 L122 176" stroke="#ff8fab" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="card-badge">4 января • С 17-летием, Мухае</div>
-    <p>С днём рождения, милая Мухае ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.</p>
-    <p>Ты даже не представляешь, насколько много значишь для меня и как сильно изменилось всё вокруг с тех пор, как ты появилась рядом. Мне безумно дорого всё, что связано с тобой: каждый наш разговор, каждое твоё сообщение и то тепло, которое я чувствую даже через экран телефона. Очень не хватает возможности просто оказаться сейчас рядом, подарить тебе твои любимые кустовые пионы вживую, обнять тебя и сказать всё это, глядя в глаза, но я точно знаю, что совсем скоро этих километров между нами больше не будет.</p>
-    function renderS(now) {
-      if (step !== 3) return;
-      ctx.clearRect(0, 0, W, H);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var neb1 = ctx.createRadialGradient(cx - W * 0.25, cy - H * 0.2, 10, cx - W * 0.25, cy - H * 0.2, W * 0.65);
-      neb1.addColorStop(0, 'rgba(114, 9, 183, 0.22)');
-      neb1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = neb1; ctx.fillRect(0, 0, W, H);
+  var cx = W / 2;
+  var cy = H / 2 - 20;
+  var scale = Math.min(W, H) * 0.29;
 
-      var neb2 = ctx.createRadialGradient(cx + W * 0.28, cy + H * 0.22, 10, cx + W * 0.28, cy + H * 0.22, W * 0.6);
-      neb2.addColorStop(0, 'rgba(255, 42, 85, 0.16)');
-      neb2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = neb2; ctx.fillRect(0, 0, W, H);
+  var PHRASES = [
+    'Я тебя люблю',
+    'Ман туро дӯст медорам',
+    'I love you',
+    'Te amo',
+    'Je t’aime',
+    'Ti amo',
+    '사랑해',
+    'Ich liebe dich',
+    '愛してる',
+    'Eu te amo',
+    '我爱你',
+    'Seni seviyorum',
+    'Kocham cię',
+    'Jag älskar dig',
+    'أحبك',
+    'Te iubesc',
+    'Volim te',
+    'Σ’αγαπώ',
+    'Anh yêu em',
+    'Ik hou van jou',
+    'Aku cinta kamu',
+    'Я тебе кохаю',
+    'Сені сүйемін',
+    'ฉันรักเธอ',
+    'Мин сине яратам',
+    'Мен сени сүйөм',
+    'Mən səni sevirəm',
+    'მიყვარხარ',
+    'Ես քեզ սիրում եմ',
+    'אני אוהב אותך',
+    'Miluji tě',
+    'Szeretlek',
+    'Ma armastan sind',
+    'Ljubim te'
+  ];
 
-      for (var i = 0; i < stars.length; i++) {
-        var st = stars.at(i), a = 0.25 + 0.75 * Math.abs(Math.sin(now * 0.0016 + st.ph));
-        ctx.globalAlpha = a; ctx.fillStyle = st.clr;
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
+  // Симметричная форма сердца
+  function inHeart3D(x, y, z) {
+    var a = x*x + y*y + 2.25*z*z - 1;
 
-      if (!drag) rotY += 0.0038;
-      var back = new Array(), front = new Array();
-      for (var j = 0; j < ringPts.length; j++) {
-        var p = ringPts.at(j); p.ang += p.spd;
-        var a = p.ang + rotY, px = Math.cos(a) * p.rad, pz = Math.sin(a) * p.rad, py = pz * Math.sin(tilt);
-        var obj = { x: cx + px, y: cy + py, sz: p.sz, heart: p.heart, clr: p.clr };
-        if (pz < 0) back.push(obj); else front.push(obj);
-      }
+    return (
+      a*a*a -
+      x*x*y*y*y -
+      0.1125*z*z*y*y*y
+    ) <= 0;
+  }
 
-      function drawPts(list) {
-        for (var k = 0; k < list.length; k++) {
-          var o = list.at(k); ctx.fillStyle = o.clr;
-          if (o.heart) { ctx.font = '10px sans-serif'; ctx.fillText('🤍', o.x - 5, o.y + 3); }
-          else { ctx.beginPath(); ctx.arc(o.x, o.y, o.sz, 0, 6.283); ctx.fill(); }
-        }
-      }
+  var pts = [];
+  var pIdx = 0;
 
-      drawPts(back);
+  // Создаём зеркальные пары точек
+  while (pts.length < 520) {
+    var rx = Math.random() * 1.25;
+    var ry = (Math.random() * 2 - 1) * 1.25;
+    var rz = (Math.random() * 2 - 1) * 0.85;
 
-      var halo = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.45);
-      halo.addColorStop(0, 'rgba(255, 117, 143, 0.35)');
-      halo.addColorStop(1, 'rgba(114, 9, 183, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath(); ctx.arc(cx, cy, R * 1.45, 0, 6.283); ctx.fill();
+    if (!inHeart3D(rx, ry, rz)) continue;
 
-      var grad = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.38, R * 0.08, cx, cy, R);
-      grad.addColorStop(0, '#fff0f3');
-      grad.addColorStop(0.35, '#ff758f');
-      grad.addColorStop(0.72, '#9d4edd');
-      grad.addColorStop(1, '#10002b');
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-
-      drawPts(front);
-      requestAnimationFrame(renderS);
+    function addPoint(x, y, z) {
+      pts.push({
+        x: x,
+        y: -y,
+        z: z,
+        text: PHRASES[pIdx % PHRASES.length],
+        sp: 0
+      });
+      pIdx++;
     }
-    requestAnimationFrame(renderS);
+
+    addPoint(rx, ry, rz);
+
+    if (rx > 0.025 && pts.length < 520) {
+      addPoint(-rx, ry, rz);
+    }
   }
-</script>
-</body>
-</html>
+
+  pts[0].text = 'Я тебя люблю';
+  pts[1].text = 'Ман туро дӯст медорам';
+
+  var st = performance.now();
+  var rotY = 0;
+  var nextSp = 1000;
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  function renderH(now) {
+    if (step !== 2) return;
+
+    var el = now - st;
+
+    ctx.clearRect(0, 0, W, H);
+
+    if (el > 1300 && !heartDone) {
+      heartDone = true;
+      btn2.classList.add('show');
+    }
+
+    // Плавное вращение
+    rotY += 0.010;
+
+    // Мягкое сердцебиение
+    var beat = 1 + Math.pow(
+      Math.sin(el * 0.0044), 6
+    ) * 0.11;
+
+    if (now >= nextSp) {
+      var randomIndex = Math.floor(
+        Math.random() * pts.length
+      );
+
+      pts[randomIndex].sp = now + 440;
+      nextSp = now + 110;
+    }
+
+    var cosY = Math.cos(rotY);
+    var sinY = Math.sin(rotY);
+
+    var proj = [];
+
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+
+      var rx = p.x * cosY - p.z * sinY;
+      var rz = p.x * sinY + p.z * cosY;
+
+      var fov = 2.6;
+      var depth = fov / (fov + rz);
+
+      proj.push({
+        sx: cx + rx * scale * beat * depth,
+        sy: cy + p.y * scale * beat * depth,
+        z: rz,
+        depth: depth,
+        text: p.text,
+        sp: p.sp
+      });
+    }
+
+    // Правильная глубина отображения
+    proj.sort(function(a, b) {
+      return b.z - a.z;
+    });
+
+    for (var j = 0; j < proj.length; j++) {
+      var it = proj[j];
+
+      var front = Math.max(
+        0.22,
+        Math.min(1, (it.depth - 0.68) * 1.9)
+      );
+
+      var fontSize = Math.max(
+        6.5,
+        9.2 * it.depth
+      );
+
+      ctx.font =
+        '600 ' + fontSize.toFixed(1) +
+        'px -apple-system, BlinkMacSystemFont, sans-serif';
+
+      if (it.sp > now) {
+        ctx.shadowColor = 'rgba(255,255,255,0.95)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle =
+          'rgba(255,255,255,' + front + ')';
+      } else {
+        ctx.shadowColor = 'rgba(255,35,75,0.6)';
+        ctx.shadowBlur = front > 0.72 ? 7 : 0;
+        ctx.fillStyle =
+          'rgba(255,38,78,' + front + ')';
+      }
+
+      ctx.fillText(it.text, it.sx, it.sy);
+    }
+
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(renderH);
+  }
+
+  requestAnimationFrame(renderH);
+}
