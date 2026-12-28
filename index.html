@@ -255,7 +255,9 @@
     <div class="card-badge">4 января • С 17-летием, Мухае</div>
     <p>С днём рождения, милая Мухае ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.</p>
     <p>Ты даже не представляешь, насколько много значишь для меня и как сильно изменилось всё вокруг с тех пор, как ты появилась рядом. Мне безумно дорого всё, что связано с тобой: каждый наш разговор, каждое твоё сообщение и то тепло, которое я чувствую даже через экран телефона. Очень не хватает возможности просто оказаться сейчас рядом, подарить тебе твои любимые кустовые пионы вживую, обнять тебя и сказать всё это, глядя в глаза, но я точно знаю, что совсем скоро этих километров между нами больше не будет.</p>
-```html
+    <p>Будь всегда счастлива и береги себя. Я рядом 🤍</p>
+  </div>
+</div>
 <script>
   var intro = document.getElementById('intro');
   var openBtn = document.getElementById('openBtn');
@@ -342,14 +344,14 @@
     var rowHeight = fontSize * 1.62;
     var wordGap = fontSize * 0.65;
 
-    var cells = new Array();
+    var cells = [];
     var phraseIndex = 0;
     var minY = -1.25;
     var maxY = 1.08;
     var stepNy = rowHeight / scaleY;
 
     for (var ny = maxY; ny >= minY; ny -= stepNy) {
-      var spans = new Array();
+      var spans = [];
       var inSpan = false;
       var spanStart = -1.2;
 
@@ -366,12 +368,12 @@
       if (inSpan) spans.push({ x1: spanStart, x2: 1.22 });
 
       for (var s = 0; s < spans.length; s++) {
-        var pxStart = cx + spans.item(s).x1 * scaleX;
-        var pxEnd = cx + spans.item(s).x2 * scaleX;
+        var pxStart = cx + spans[s].x1 * scaleX;
+        var pxEnd = cx + spans[s].x2 * scaleX;
         var availW = pxEnd - pxStart;
         if (availW < 20) continue;
 
-        var rowWords = new Array();
+        var rowWords = [];
         var usedW = 0;
         var tries = 0;
 
@@ -426,10 +428,10 @@
     cells.sort(function(a, b) { return a.order - b.order; });
 
     if (cells.length > 0) {
-      cells.at(0).text = 'Я тебя люблю';
+      cells[0].text = 'Я тебя люблю';
     }
     if (cells.length > 1) {
-      cells.at(1).text = 'Ман туро дӯст медорам';
+      cells[1].text = 'Ман туро дӯст медорам';
     }
 
     var startTime = performance.now();
