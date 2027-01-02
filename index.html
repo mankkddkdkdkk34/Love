@@ -148,152 +148,72 @@
       requestAnimationFrame(function() { s4.classList.add('vis'); runPeonies(); });
     }, 550);
   }
-  function runHeart() {
-    var canvas = document.getElementById('cHeart'), ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 3), W = window.innerWidth, H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr; ctx.scale(dpr, dpr);
-    var cx = W / 2, cy = H / 2 - 20;
-    var sX = Math.min(W * 0.45, 185), sY = sX * 1.05;
-    var baseFS = Math.max(7.5, Math.min(9.5, W / 42));
+<body>
+<audio id="bgm" src="song.mp3" preload="auto" loop></audio>
+<div class="screen active" id="s1" onclick="goStep2()">
+  <div class="glow-heart">🤍</div>
+  <div class="t1">С 17-летием, Мухае</div>
+  <div class="sub1">Я сделал для тебя кое-что особенное… нажми, чтобы открыть</div>
+  <button type="button" class="btn-main" onclick="event.stopPropagation(); goStep2();">Открыть подарок</button>
+</div>
+<div class="screen" id="s2">
+  <canvas class="full" id="cHeart" onclick="goStep3()"></canvas>
+  <button type="button" class="hint-pill" id="btn2" onclick="event.stopPropagation(); goStep3();">Нажми на сердце, чтобы полететь дальше ✨</button>
+</div>
+<div class="screen" id="s3">
+  <canvas class="full" id="cSaturn"></canvas>
+  <div class="saturn-caption">
+    <h2>Ты — моя целая вселенная, Мухае 🤍</h2>
+    <p>Проведи пальцем по космосу, а затем нажми кнопку ниже</p>
+  </div>
+  <button type="button" class="hint-pill show" id="btn3" onclick="event.stopPropagation(); goStep4();">Открыть письмо и цветы 💌</button>
+</div>
+<div class="screen" id="s4">
+  <div class="card">
+    <canvas id="cPeony"></canvas>
+    <div class="card-badge">4 января • С 17-летием, Мухае</div>
+    <div id="letterBody"></div>
+  </div>
+</div>
+<script>
+  var TEXTS = [
+    "С днём рождения, милая Мухае ❤️ Сегодня твой праздник, и мне очень хочется, чтобы ты провела его с самой искренней улыбкой и лёгким сердцем.",
+    "Ты даже не представляешь, насколько много значишь для меня и как сильно изменилось всё вокруг с тех пор, как ты появилась рядом. Мне безумно дорого всё, что связано с тобой: каждый наш разговор, каждое твоё сообщение и то тепло, которое я чувствую даже через экран телефона. Очень не хватает возможности просто оказаться сейчас рядом, подарить тебе твои любимые кустовые пионы вживую, обнять тебя и сказать всё это, глядя в глаза, но я точно знаю, что совсем скоро этих километров между нами больше не будет.",
+    "Хочу пожелать тебе, чтобы у тебя в жизни всё складывалось легко, чтобы любые твои мечты и планы сбывались и чтобы рядом всегда были только верные и добрые люди. Пусть сегодня младшая сестрёнка не делает тебе мозги и даст спокойно отдохнуть в этот твой день.",
+    "Отдельно от всего сердца прошу у Всевышнего здоровья для твоих родных. Дай Бог крепкого здоровья твоей маме — пусть она бережёт себя и своё сердце, поменьше нервничает и переживает, чтобы её здоровье всегда оставалось крепким и никогда не подводило. Пусть Аллах бережёт твоего брата, даст ему лёгкой и спокойной службы, чтобы он поскорее вернулся домой живым и невредимым.",
+    "Пусть Всевышний всегда хранит тебя от всего плохого, дарует тебе сабр, крепкое здоровье, баракат, успех во всех делах и настоящее спокойствие в душе. Знай, что я всегда рядом и всегда буду твоей опорой. С днём рождения, родная, я тебя очень сильно люблю ❤️"
+  ];
+  var lb = document.getElementById('letterBody');
+  for (var tIdx = 0; tIdx < TEXTS.length; tIdx++) {
+    var p = document.createElement('p');
+    p.textContent = TEXTS[tIdx];
+    lb.appendChild(p);
+  }
 
-    var SHORT = ['Ti amo', 'Te amo', '사랑해', '愛してる', '我爱你', 'أحبك', 'I love you', 'Ljubim te'];
-    var MED = ['Je t’aime', 'Я тебя люблю', 'Kocham cię', 'Te iubesc', 'Σ’αγαπώ', 'Anh yêu em', 'Szeretlek', 'Miluji tě'];
-    var LONG = ['Ich liebe dich', 'Jag älskar dig', 'Seni seviyorum', 'Ik hou van jou', 'Aku cinta kamu', 'Я тебе кохаю', 'Сені сүйемін', 'Мен сени сүйөм', 'Мин сине яратам', 'Ман туро дӯст медорам'];
+  var s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
+  var s3 = document.getElementById('s3'), s4 = document.getElementById('s4');
+  var btn2 = document.getElementById('btn2'), bgm = document.getElementById('bgm');
+  var step = 1, heartDone = false;
 
-    function hEq(x, y) {
-      y += 0.14;
-      var a = x * x + y * y - 1;
-      return a * a * a - x * x * y * y * y;
-    }
-
-    function shd(i) {
-      var m = i % 3;
-      return m === 0 ? {r:235,g:28,b:60} : (m === 1 ? {r:190,g:18,b:46} : {r:255,g:68,b:96});
-    }
-
-    var cells = [], pIdx = 0;
-    var rows = 27;
-    for (var row = 0; row < rows; row++) {
-      var ny = 1.04 - (row / (rows - 1)) * 2.26;
-      var segments = [], inSeg = false, segStart = -1.2;
-      for (var stepX = -1.2; stepX <= 1.201; stepX += 0.01) {
-        var inside = hEq(stepX, ny) <= -0.008;
-        if (inside && !inSeg) { inSeg = true; segStart = stepX; }
-        else if (!inside && inSeg) { inSeg = false; segments.push({x1: segStart, x2: stepX - 0.01}); }
-      }
-      if (inSeg) segments.push({x1: segStart, x2: 1.2});
-
-      for (var s = 0; s < segments.length; s++) {
-        var seg = segments[s];
-        var segW = (seg.x2 - seg.x1) * sX;
-        if (segW < 14) continue;
-
-        var curX = seg.x1 * sX;
-        var endX = seg.x2 * sX;
-        var guard = 0;
-
-        while (curX < endX - 6 && guard < 15) {
-          guard++;
-          var rem = endX - curX;
-          var pool = rem > 68 ? LONG : (rem > 40 ? MED : SHORT);
-          var word = pool[(pIdx + guard) % pool.length];
-          var fScale = 0.85 + ((pIdx * 7 + guard) % 4) * 0.09;
-          var fs = baseFS * fScale;
-          ctx.font = '500 ' + fs.toFixed(1) + 'px -apple-system,BlinkMacSystemFont,sans-serif';
-          var w = ctx.measureText(word).width + 5;
-
-          if (w > rem) {
-            word = SHORT[(pIdx + guard) % SHORT.length];
-            fs = baseFS * 0.85;
-            ctx.font = '500 ' + fs.toFixed(1) + 'px -apple-system,BlinkMacSystemFont,sans-serif';
-            w = ctx.measureText(word).width + 4;
-            if (w > rem) break;
-          }
-
-          var wordCenterX = curX + w / 2;
-          var nx = wordCenterX / sX;
-          var zM = Math.sqrt(Math.max(0.02, 1 - Math.min(0.98, nx * nx * 0.78 + ny * ny * 0.68))) * 0.44;
-          var sd = ((row + guard) % 2 === 0) ? 1 : -1;
-
-          cells.push({
-            t: word,
-            x2: cx + wordCenterX,
-            y2: cy - ny * sY,
-            nx: nx,
-            ny: -ny,
-            nz: sd * zM,
-            fScale: fScale,
-            ord: (1.2 - Math.abs(nx)) * 2.2 + (1.15 - ny) * 0.5,
-            rgb: shd(pIdx),
-            sp: 0
-          });
-
-          curX += w;
-          pIdx++;
-        }
-      }
-    }
-
-    cells.sort(function(a, b) { return a.ord - b.ord; });
-    if (cells.length > 0) cells[0].t = 'Я тебя люблю';
-    if (cells.length > 1) cells[1].t = 'I love you';
-
-    var st = performance.now(), del = 10, tot = cells.length * del + 500, nSp = tot, rotY = 0;
-    ctx.textBaseline = 'middle';
-
-    function rH(now) {
-      if (step !== 2) return;
-      var el = now - st;
-      ctx.clearRect(0, 0, W, H);
-      if (el > tot && !heartDone) { heartDone = true; btn2.classList.add('show'); }
-      if (el > tot) rotY += 0.011;
-      if (el > tot && now >= nSp && cells.length > 0) {
-        cells[Math.floor(Math.random() * cells.length)].sp = now + 420;
-        nSp = now + 90;
-      }
-
-      var cY = Math.cos(rotY), sY2 = Math.sin(rotY), sc3 = Math.min(W, H) * 0.36, list = [];
-      var mP = el > tot ? Math.min(1, (el - tot) / 1100) : 0;
-      mP = 1 - Math.pow(1 - mP, 3);
-
-      for (var i = 0; i < cells.length; i++) {
-        var cl = cells[i], ws = i * del;
-        if (el < ws) continue;
-        var age = el - ws, al = Math.min(1, age / 220);
-        var wm = age < 640 ? Math.max(0, 1 - Math.max(0, age - 150) / 490) : 0;
-        if (cl.sp > now) wm = Math.max(wm, Math.sin(((cl.sp - now) / 420) * Math.PI));
-
-        var rx = cl.nx * cY - cl.nz * sY2, rz = cl.nx * sY2 + cl.nz * cY;
-        var dp = 3.2 / (3.2 + rz);
-        var x3 = cx + rx * sc3 * dp, y3 = cy + cl.ny * sc3 * dp;
-        var fD = (1 + (dp - 1) * mP) * cl.fScale;
-        var fr = mP > 0.05 ? Math.max(0.22, Math.min(1, (dp - 0.78) * 2.6)) : 1;
-
-        list.push({
-          x: cl.x2 + (x3 - cl.x2) * mP,
-          y: cl.y2 + (y3 - cl.y2) * mP,
-          z: rz * mP,
-          dp: fD, fr: fr, al: al, wm: wm, rgb: cl.rgb, t: cl.t
-        });
-      }
-
-      if (mP > 0.05) list.sort(function(a, b) { return b.z - a.z; });
-      ctx.textAlign = 'center';
-
-      for (var j = 0; j < list.length; j++) {
-        var d = list[j];
-        ctx.font = '500 ' + (baseFS * d.dp).toFixed(1) + 'px -apple-system,BlinkMacSystemFont,sans-serif';
-        var r = Math.round(d.rgb.r + (255 - d.rgb.r) * d.wm);
-        var g = Math.round(d.rgb.g + (255 - d.rgb.g) * d.wm);
-        var b = Math.round(d.rgb.b + (255 - d.rgb.b) * d.wm);
-        ctx.shadowColor = d.wm > 0.35 ? 'rgba(255,255,255,' + (d.wm * 0.9) + ')' : 'transparent';
-        ctx.shadowBlur = d.wm > 0.35 ? 9 * d.wm : 0;
-        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (d.al * d.fr) + ')';
-        ctx.fillText(d.t, d.x, d.y);
-      }
-      requestAnimationFrame(rH);
-    }
-    requestAnimationFrame(rH);
+  function goStep2() {
+    if (step !== 1) return;
+    step = 2;
+    if (bgm) { bgm.volume = 0.85; bgm.play().catch(function(){}); }
+    s1.classList.add('fade');
+    setTimeout(function() { s1.classList.remove('active'); s2.classList.add('active'); runHeart(); }, 550);
+  }
+  function goStep3() {
+    if (step !== 2 || !heartDone) return;
+    step = 3; s2.classList.add('fade');
+    setTimeout(function() { s2.classList.remove('active'); s3.classList.add('active'); runSaturn(); }, 550);
+  }
+  function goStep4() {
+    if (step !== 3) return;
+    step = 4; s3.classList.add('fade');
+    setTimeout(function() {
+      s3.classList.remove('active'); s4.classList.add('active');
+      requestAnimationFrame(function() { s4.classList.add('vis'); runPeonies(); });
+    }, 550);
   }
   function runSaturn() {
     var c = document.getElementById('cSaturn'), ctx = c.getContext('2d');
